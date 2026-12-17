@@ -58,45 +58,48 @@ worlds = {
 
 def game_page(g, buttons, legal):
     slug = g['slug']
-    heading, labels = worlds.get(slug, ('Sobre o jogo', []))
-    artwork = '/media/Cápsula verde entre sobreviventes.png' if slug == 'last-stand' else g['cover']
-    shots = []
+    title = e(g['title'])
+    intro = e(g['summary'])
+    meta = ' · '.join(e(g[k]) for k in ('genre','platforms','status'))
+    art = media(g['cover'],'../')
+    story = paragraphs(g['description'])
+    back = '<a class="return" href="../index.html#jogos">← Todos os jogos</a>'
+    labels = worlds.get(slug, ('', []))[1]
+    gallery = ''
     for i, image in enumerate(g.get('gallery', [])):
         label = e(labels[i] if i < len(labels) else f'Captura {i+1}')
-        src = media(image, '../')
-        shots.append(f"""
-          <button class="scene" data-image="{src}" aria-label="Ampliar {label}">
-            <img src="{src}" alt="{label}" loading="lazy">
-            <span>{label} <b>↗</b></span>
-          </button>""")
-    modes = ''
-    if slug == 'maroven':
-        modes = """
-          <div class="modes">
-            <details open><summary>Captura</summary><p>Explore cada região em busca de criaturas exclusivas. Escolha quando gastar seus catalisadores, pois as tentativas são limitadas.</p></details>
-            <details><summary>Campanha</summary><p>Troque de forma durante o combate para escapar de um ataque ou usar a habilidade certa contra o chefe.</p></details>
-            <details><summary>Arena Draft</summary><p>Escolha uma entre três criaturas, monte seu conjunto de habilidades e escolha uma relíquia a cada vitória.</p></details>
-          </div>"""
-    return f"""
-      <article class="world {e(slug)}">
-        <div class="landscape">
-          <img class="scenery" src="{media(artwork,'../')}" alt="">
-          <div class="stage">
-            <a class="back" href="../index.html#jogos">← Todos os jogos</a>
-            <div class="pitch">
-              <div class="eyebrow">{e(g['genre'])} · {e(g['platforms'])} · {e(g['status'])}</div>
-              <h1>{e(g['title'])}</h1>
-              <p>{e(g['summary'])}</p>
-              <div class="buttons">{buttons}</div>
-            </div>
-          </div>
+        src = media(image,'../')
+        gallery += f'<button class="scene" data-image="{src}" aria-label="Ampliar {label}"><img src="{src}" alt="{label}"><span>⤢ &nbsp; {label}</span></button>'
+    if slug == 'ecos-da-ultima-torre':
+        embers = ''.join(f'<i style="left:{(n*37)%100}%;bottom:{n*13%66}%;animation-delay:-{n*.73}s"></i>' for n in range(38))
+        body = f"""
+        <div class="valley" style="--view:url('{art}')">{back}{embers}
+          <div class="pitch"><small>{meta}</small><h1>{title.replace(' da ', ' <em>da</em><br>')}</h1>
+          <div class="filigree">✦</div><p>{intro}</p>{buttons}</div>
         </div>
-        <div class="chapter">
-          <div class="story"><h2>{e(heading)}</h2><div>{paragraphs(g['description'])}</div></div>
-          <div class="scenes">{''.join(shots)}</div>{modes}
-          <div class="legal">{legal}</div>
-        </div>
-      </article>"""
+        <section class="journal"><div><small>Crônicas de Avarin</small><h2>Das ruas de Valdora<br>ao topo da torre</h2>{story}
+          <nav aria-label="Cenas da jornada"></nav></div><div class="plates">{gallery}</div></section>"""
+    elif slug == 'last-stand':
+        body = f"""
+        <div class="bunker">{back}<div class="poster"><h1><img src="../media/02-banner-1024x500.png" alt="{title}"></h1>
+        <div class="pitch"><small>{meta}</small><p>{intro}</p>{buttons}</div></div>
+        <div class="hazard"></div>
+        <section class="station"><div><small>// Base de operações</small><h2>Defenda a cápsula</h2>{story}
+        <nav aria-label="Telas da base"></nav></div>
+        <div class="monitor"><div class="signal">● &nbsp; SISTEMA DE DEFESA <span>CAM 01</span></div>{gallery}</div></section></div>"""
+    elif slug == 'maroven':
+        paths = [
+          ('Captura','Encontre sua próxima forma','Cada região abriga criaturas exclusivas. Você tem poucas tentativas de captura. Vale gastar um catalisador agora ou guardá-lo para um encontro raro?'),
+          ('Campanha','Três formas, um só corpo','Entre em combate com três criaturas. Assuma a forma de uma delas e troque no meio da luta para combinar ataques, escapar de golpes e enfrentar os chefes.'),
+          ('Arena Draft','Uma escolha a cada vitória','Escolha uma entre três criaturas, equipe quatro habilidades e grave quatro marcas. A cada vitória, escolha uma relíquia para sobreviver ao próximo duelo.')]
+        runes = ''.join(f'<button aria-pressed="{str(i==0).lower()}"><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="{path}"/></svg></b>{paths[i][0]}</button>' for i,path in enumerate(['M24 4 41 24 24 44 7 24Z M7 24Q24 5 41 24Q24 43 7 24Z M24 19 28 24 24 29 20 24Z','M6 40 24 6 42 40Z M14 40 24 21 34 40 M17 20 24 26 31 20','M9 6 39 36M39 6 9 36M6 28 20 42M28 42 42 28M24 4 28 10 24 16 20 10Z']))
+        panels = ''.join(f'<div class="reading" {"" if i==0 else "hidden"}><h2>{heading}</h2><p>{copy}</p></div>' for i,(_,heading,copy) in enumerate(paths))
+        body = f"""{back}<h1 class="oracle"><img src="{art}" alt="{title}"></h1>
+        <section class="arcana"><small>{meta}</small><p>{intro}</p>
+        <nav aria-label="Modos de jogo">{runes}</nav><div aria-live="polite">{panels}</div>{buttons}</section>{gallery}"""
+    else:
+        body = f'{back}<section class="journal"><div><h1>{title}</h1>{intro}{story}{buttons}</div><img src="{art}" alt=""></section>{gallery}'
+    return f'<article class="world {e(slug)}">{body}<div class="legal">{legal}</div></article>'
 
 for g in G:
  b='../';buttons=''.join(f'<a class="button" href="{e(url(g.get(k)))}" target="_blank" rel="noopener noreferrer">{label} ↗</a>' for k,label in [('play_url','Baixar no Google Play'),('web_url','Jogar na web')] if g.get(k))

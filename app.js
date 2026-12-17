@@ -86,3 +86,31 @@ if (stories) {
   document.addEventListener("visibilitychange", schedule);
   schedule();
 }
+
+const gameNav = document.querySelector(".world nav");
+if (gameNav) {
+  const panels = [
+    ...document.querySelectorAll(".world .scene, .world .reading"),
+  ];
+  if (!gameNav.children.length) {
+    panels.forEach((panel, i) => {
+      const button = document.createElement("button");
+      button.textContent = panel.querySelector("img").alt;
+      button.dataset.index = String(i + 1).padStart(2, "0");
+      gameNav.append(button);
+    });
+  }
+  const controls = [...gameNav.children];
+  function selectPanel(i) {
+    panels.forEach((panel, j) => {
+      panel.hidden = i !== j;
+      controls[j].setAttribute("aria-pressed", String(i === j));
+    });
+    const camera = document.querySelector(".signal span");
+    if (camera) camera.textContent = "CAM " + controls[i].dataset.index;
+  }
+  controls.forEach((button, i) =>
+    button.addEventListener("click", () => selectPanel(i)),
+  );
+  if (controls.length) selectPanel(0);
+}

@@ -1,3 +1,4 @@
+from legal import local_document
 import re, html, json, posixpath
 from pathlib import Path
 from urllib.parse import quote
@@ -29,7 +30,8 @@ def publish(dist, site, games, posts):
         if not picture.startswith('https://'): picture=ROOT+'/'+quote(picture.lstrip('/'))
         def route(lang, page=key):
             return ('/' if lang=='pt' else '/'+lang+'/') + page.removesuffix('index.html') if page=='index.html' or page.endswith('/index.html') else ('/' if lang=='pt' else '/'+lang+'/')+page
-        languages = LANGS if entry else ['pt']
+        document = key.startswith(('privacidade/', 'termos/'))
+        languages = LANGS
         alternates = ''.join(f'<link rel="alternate" hreflang="{l}" href="{ROOT}{route(l)}">' for l in languages)
         alternates += f'<link rel="alternate" hreflang="x-default" href="{ROOT}{route("pt")}">'
         for index, lang in enumerate(languages):
@@ -37,18 +39,27 @@ def publish(dist, site, games, posts):
             def tr(s): return pattern.sub(lambda m:mapping[m[0]],s)
             def href(m):
                 value=m[1]
+                if value.endswith('?original=pt'): return 'href="/'+value.removeprefix('../../')+'"'
                 if value.startswith(('#','/')) or ':' in value: return m[0]
                 page,sep,frag=value.partition('#')
                 dest=posixpath.normpath(posixpath.join(posixpath.dirname(key),page))
-                path=route(lang,dest) if dest in pages else '/'+dest+('/' if page.endswith('/') else '')
+                if page.endswith('/') and dest.split('/')[0] in ('privacidade','termos','legal'):
+                    dest += '/index.html'
+                    path=route(lang,dest)
+                else:
+                    path=route(lang,dest) if dest in pages else '/'+dest+('/' if page.endswith('/') else '')
                 return 'href="'+path+sep+frag+'"'
             content=raw
             if ga and entry:
                 content=content.replace('</footer>','<button id="stats-settings">Estatísticas</button></footer><aside id="stats" hidden data-id="'+ga+'"><span>Permitir que o Google Analytics registre páginas vistas e cliques para a Gustrix?</span> <button value="yes">Permitir</button> <button value="no">Recusar</button></aside>')
             if lang!='pt':
+                if document:
+                    content, translated = local_document(key,lang,content)
                 # Translate copy and accessibility labels without changing paths, slugs or artwork.
                 content=re.sub(r'(<[^>]+>)|([^<]+)',lambda m:re.sub(r'((?:alt|title|aria-label|aria-roledescription|content)=")([^"]*)"',lambda a:a[1]+tr(a[2])+'"',m[1]) if m[1] else tr(m[2]),content)
-                content=content.replace('lang="pt-BR"',f'lang="{lang}"')
+                if document:
+                    content=content.replace('<!--document-body-->',translated)
+                content=content.replace('lang="pt-BR"',f'lang="{lang}"',1)
                 content=re.sub(r'((?:src|data-image)="|url\(\x27)(?:\.\./)*media/',r'\1/media/',content)
                 content=re.sub(r'(src=")(?:\.\./)*app.js',r'\1/app.js',content)
             content=re.sub(r'href="([^"]*)"',href,content)
@@ -68,7 +79,7 @@ def publish(dist, site, games, posts):
             schema={'@context':'https://schema.org','@type':'VideoGame' if game else 'WebSite' if key=='index.html' else 'WebPage','name':tr(title),'url':canonical,'description':desc,'image':picture,'inLanguage':lang}
             if game: schema.update(gamePlatform=entry['platforms'],genre=tr(entry['genre']),publisher={'@type':'Organization','name':site['title']})
             head+='<script type="application/ld+json">'+json.dumps(schema).replace('<',r'\u003c')+'</script>'
-            if entry:
+            if entry or document or key=="legal/index.html":
                 options=''.join(f'<option value="{l}" {"selected" if l==lang else ""}>{name}</option>' for l,name in LANGS.items())
                 content=content.replace('</header>',f'<label class="language"><span aria-hidden="true">{lang.upper()} ▾</span><select aria-label="Idioma / Language">{options}</select></label></header>',1)
                 texts={k:mapping[k] for k in ['Copiar e-mail','Copiado ✓','Copie o texto selecionado','Pausar troca automática','Retomar troca automática']}

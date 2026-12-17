@@ -26,7 +26,7 @@ A seção de exclusão do Maroven fica em /privacidade/maroven/#exclusao. Após 
 
 Execute `python scripts/build.py` e sirva `dist` na raiz de um servidor HTTP.
 A página inicial, os jogos e as notícias têm versões pt, en, es, ru, de, fr e ja.
-Para cada texto novo, inclua em `scripts/translations.txt` uma linha com as sete versões nessa ordem, separadas por |. Conteúdo sem tradução continua em português. As políticas e os termos permanecem em português.
+Para cada texto novo, inclua em `scripts/translations.txt` uma linha com as sete versões nessa ordem, separadas por |. Conteúdo sem tradução continua em português. Os originais jurídicos em português ficam em content/legal. Cada trecho novo precisa de tradução nos seis JSON de content/legal-i18n antes de publicar. A compilação bloqueia se faltar algum trecho. Use ?original=pt para consultar o original sem redirecionamento.
 O build gera sitemap.xml, robots.txt, URLs canônicas, alternates e prévias de compartilhamento.
 
 ## Estatísticas opcionais

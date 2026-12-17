@@ -1038,3 +1038,17 @@ body > header {
  .world .legal {flex-wrap:wrap}
  .news-row>* {min-width:0}
 }
+.document .translation-note {
+  font-size: .91rem;
+  line-height: 1.55;
+  color: #d9d3c8;
+  padding: 10px 15px;
+  border-left: 2px solid var(--gold);
+  background: #efc16b08;
+}
+.document, .document-row > * { overflow-wrap: anywhere; min-width: 0; }
+.document-row a { padding-block: 6px; }
+@media(max-width:950px) {
+  .document-row { flex-wrap:wrap; gap: 6px 20px; }
+  .document-row h2 { flex-basis:100%; }
+}

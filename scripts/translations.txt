@@ -10,9 +10,9 @@ Novidades|News|Noticias|Новости|Neuigkeiten|Actualités|ニュース
 Estúdio|Studio|Estudio|Студия|Studio|Studio|スタジオ
 Uma nova jornada.|A new journey.|Un nuevo viaje.|Новое путешествие.|Eine neue Reise.|Un nouveau voyage.|新たな旅。
 Um estúdio individual e independente brasileiro, trazendo ao mundo jogos que um dia foram sonhos, sejam bem vindos a essa jornada.|I’m a solo indie developer from Brazil, bringing the games I once dreamed of to life. Welcome along.|Desde Brasil, desarrollo en solitario los juegos que un día soñé. Te doy la bienvenida a esta aventura.|Я независимый разработчик из Бразилии. В одиночку создаю игры, о которых когда-то мечтал. Добро пожаловать!|Als Solo-Entwickler aus Brasilien verwirkliche ich die Spiele, von denen ich einst träumte. Willkommen auf dieser Reise!|Développeur indépendant au Brésil, je crée en solo les jeux dont je rêvais. Bienvenue dans cette aventure !|ブラジルで一人、かつて夢見たゲームを形にしています。この旅へようこそ。
-Privacidade e termos|Privacy and terms (PT)|Privacidad y términos (PT)|Конфиденциальность и условия (PT)|Datenschutz und Bedingungen (PT)|Confidentialité et conditions (PT)|プライバシーと利用規約（ポルトガル語）
-Privacidade|Privacy (PT)|Privacidad (PT)|Конфиденциальность (PT)|Datenschutz (PT)|Confidentialité (PT)|プライバシー（PT）
-Termos de Serviço|Terms (PT)|Términos (PT)|Условия (PT)|Bedingungen (PT)|Conditions (PT)|利用規約（PT）
+Privacidade e termos|Privacy and terms|Privacidad y términos|Конфиденциальность и условия|Datenschutz und Bedingungen|Confidentialité et conditions|プライバシーと利用規約
+Privacidade|Privacy|Privacidad|Конфиденциальность|Datenschutz|Confidentialité|プライバシー
+Termos de Serviço|Terms|Términos|Условия|Bedingungen|Conditions|利用規約
 Área do estúdio|Studio admin|Administración|Управление|Verwaltung|Administration|管理画面
 Contato|Contact|Contacto|Контакты|Kontakt|Contact|お問い合わせ
 Fale com a Gustrix|Contact Gustrix|Contacta con Gustrix|Связаться с Gustrix|Gustrix kontaktieren|Contacter Gustrix|Gustrixへのお問い合わせ
@@ -78,3 +78,6 @@ Redes sociais|Social media|Redes sociales|Соцсети|Soziale Medien|Réseaux
 Telas da base|Base screens|Pantallas de la base|Экраны базы|Basisansichten|Écrans de la base|基地の画面
 abre em nova aba|opens in a new tab|se abre en otra pestaña|в новой вкладке|neuer Tab|nouvel onglet|新しいタブ
 carrossel|carousel|carrusel|карусель|Karussell|carrousel|カルーセル
+
+Política de privacidade|Privacy policy|Política de privacidad|Политика конфиденциальности|Datenschutzerklärung|Politique de confidentialité|プライバシーポリシー
+Termos de serviço|Terms of service|Términos de servicio|Условия использования|Nutzungsbedingungen|Conditions d’utilisation|利用規約

@@ -156,13 +156,13 @@ if (language) {
   const pagePath = current === "pt" ? location.pathname : location.pathname.slice(3);
   const switchLanguage = (next) => {
     const prefix = next === "pt" ? "" : "/" + next;
-    location.replace(prefix + pagePath + location.search + location.hash);
+    location.replace(prefix + pagePath + (location.search === "?original=pt" ? "" : location.search) + location.hash);
   };
   language.addEventListener("change", () => {
     try { localStorage.setItem("gustrix-lang", language.value); } catch {}
     switchLanguage(language.value);
   });
-  if (current === "pt") {
+  if (current === "pt" && new URLSearchParams(location.search).get("original") !== "pt") {
     let preferred;
     try { preferred = localStorage.getItem("gustrix-lang"); } catch {}
     const browser = (navigator.languages || [navigator.language])

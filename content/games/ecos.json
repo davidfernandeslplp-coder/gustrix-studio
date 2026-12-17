@@ -4,7 +4,7 @@
   "published": true,
   "featured": true,
   "order": 1,
-  "status": "Em teste",
+  "status": "Disponível",
   "platforms": "Android",
   "genre": "RPG por turnos",
   "summary": "A última luz de Avarin ainda resiste.",
@@ -15,7 +15,7 @@
     "/media/ecos-combate.jpg",
     "/media/ecos-equipamentos.jpg"
   ],
-  "play_url": "",
+  "play_url": "https://play.google.com/store/apps/details?id=com.gustavofernandes.ecosultimatorre",
   "web_url": "",
   "privacy_url": "https://gustrix.com.br/privacidade/ecos/",
   "terms_url": "https://gustrix.com.br/termos/ecos/"

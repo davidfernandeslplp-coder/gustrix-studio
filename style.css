@@ -418,3 +418,371 @@ dialog img {
 .portal-slide img[src*="resist"] {
   object-position: 50% 8%;
 }
+/* Todas as capas contribuem para a altura da mesma linha. */
+.stories {
+  display: grid;
+}
+.stories .portal-slide {
+  grid-area: 1/1;
+  display: flex;
+  align-items: stretch;
+}
+.portal-slide[inert] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.portal-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: 5% 78px;
+}
+.portal-caption p {
+  margin: 0 0 20px;
+}
+.portal-caption .button {
+  margin-top: auto;
+}
+.world {
+  --accent: #fbd28c;
+  --ink: #100f10;
+  background: var(--ink);
+  overflow: hidden;
+}
+.landscape {
+  position: relative;
+  isolation: isolate;
+  background: var(--ink);
+}
+.scenery,
+.landscape:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  z-index: -2;
+}
+.landscape:after {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(90deg, var(--ink), transparent 82%),
+    linear-gradient(0deg, var(--ink), transparent 43%);
+}
+.stage,
+.chapter {
+  width: min(88%, 1160px);
+  margin: auto;
+}
+.stage {
+  min-height: clamp(510px, 45vw, 690px);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 0 56px;
+  align-items: start;
+}
+.world .back,
+.world .eyebrow,
+.world .legal a,
+.scene b {
+  color: var(--accent);
+}
+.world .back {
+  font-size: 15px;
+  text-shadow: 0 1px 4px black;
+}
+.pitch {
+  margin: auto 0;
+  max-width: 63%;
+  text-shadow: 0 3px 20px #000;
+}
+.pitch h1 {
+  font-size: clamp(68px, 7.8vw, 119px);
+  margin: 22px 0;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+.pitch p {
+  font: normal clamp(22px, 2vw, 32px)/1.3 Georgia;
+  color: #fff4df;
+  margin: 0 0 18px;
+}
+.pitch .button {
+  background: var(--accent);
+  text-shadow: none;
+  padding: 15px 24px;
+}
+.pitch .button:hover {
+  filter: brightness(1.15);
+}
+.story {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 8%;
+  padding: 56px 0 38px;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.story h2 {
+  color: var(--accent);
+  text-wrap: balance;
+}
+.story p {
+  margin: 0 0 16px;
+  color: #dedbd6;
+}
+.scenes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.scene {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff06;
+}
+.scene:hover {
+  border-color: var(--accent);
+}
+.scene img {
+  width: 100%;
+  display: block;
+}
+.scene span {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px;
+  color: var(--paper);
+  font: 600 15px system-ui;
+}
+.world .legal {
+  margin-top: 38px;
+  padding: 24px 0 40px;
+  font-size: 15px;
+  border-top: 1px solid var(--line);
+}
+.ecos-da-ultima-torre .scenery {
+  width: 76%;
+  left: auto;
+  object-position: 50% 27%;
+}
+.ecos-da-ultima-torre .landscape:after {
+  background:
+    linear-gradient(90deg, #100f10 24%, transparent 78%),
+    linear-gradient(0deg, #100f10, transparent 40%);
+}
+.ecos-da-ultima-torre .scene {
+  border-radius: 180px 180px 6px 6px;
+  padding: 7px;
+  border-color: #a78146;
+}
+.ecos-da-ultima-torre .scene img {
+  border-radius: inherit;
+  aspect-ratio: 0.64;
+  object-fit: cover;
+  object-position: center 36%;
+}
+.ecos-da-ultima-torre .scene:nth-child(2) {
+  margin-top: 36px;
+}
+.last-stand {
+  --accent: #4ff3db;
+  --ink: #081519;
+}
+.last-stand .scenery {
+  width: 70%;
+  left: auto;
+  object-position: center 50%;
+}
+.last-stand .landscape:after {
+  background:
+    linear-gradient(90deg, #081519 30%, transparent 72%),
+    linear-gradient(0deg, #081519, transparent 35%);
+}
+.last-stand h1,
+.last-stand h2 {
+  font-family: Impact, "Arial Black", system-ui;
+  font-weight: 1000;
+  text-transform: uppercase;
+  letter-spacing: -0.06em;
+  line-height: 0.94;
+}
+.last-stand h1 {
+  max-width: 5.2em;
+  font-size: clamp(78px, 9vw, 145px);
+}
+.last-stand .eyebrow,
+.last-stand .scene span,
+.last-stand .pitch p {
+  font-family: monospace;
+}
+.last-stand .button,
+.last-stand .scene {
+  border-radius: 0;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%
+  );
+}
+.last-stand .scene {
+  border-top: 3px solid var(--accent);
+}
+.maroven {
+  --accent: #f0c6ff;
+  --ink: #190f22;
+}
+.maroven .stage {
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  min-height: clamp(510px, 49vw, 790px);
+}
+.maroven .scenery {
+  object-position: 50% 0;
+  object-fit: cover;
+}
+.maroven .landscape:after {
+  background: linear-gradient(0deg, #190f22 1%, #190f22ed 12%, transparent 43%);
+}
+.maroven .back {
+  align-self: start;
+  background: #190f22ce;
+  padding: 6px 14px;
+  border-radius: 25px;
+}
+.maroven .pitch {
+  margin: auto 0 0;
+  max-width: 100%;
+}
+.maroven .pitch h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.maroven .pitch p {
+  margin: 10px 0 0;
+}
+.modes details {
+  border-top: 1px solid #edbaff45;
+  padding: 16px 0;
+}
+.modes summary {
+  cursor: pointer;
+  font: 26px Georgia;
+  color: var(--accent);
+}
+.modes p {
+  max-width: 700px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scenery {
+    animation: reveal 1.6s ease-out;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0.4;
+      filter: blur(3px);
+    }
+    to {
+      opacity: 1;
+      filter: none;
+    }
+  }
+  .scene {
+    transition: transform 0.25s;
+  }
+  .scene:hover {
+    transform: translateY(-5px);
+  }
+}
+@media (max-width: 740px) {
+  .portal-caption {
+    justify-content: end;
+    padding: 185px 6% 75px;
+  }
+  .portal-caption .button {
+    margin-top: 0;
+  }
+  .portal-caption p {
+    margin: 6px 0;
+  }
+  .world .stage {
+    min-height: 560px;
+    padding: 20px 0 30px;
+  }
+  .world .scenery {
+    width: 100%;
+    height: 68%;
+    object-position: center 34%;
+  }
+  .world .landscape:after {
+    background:
+      linear-gradient(0deg, var(--ink) 33%, transparent 77%),
+      linear-gradient(#0009, transparent 22%);
+  }
+  .pitch {
+    margin: auto 0 0;
+    max-width: 100%;
+    padding-top: 128px;
+  }
+  .pitch h1,
+  .last-stand h1 {
+    font-size: clamp(48px, 13vw, 76px);
+    margin: 12px 0;
+  }
+  .pitch p {
+    font-size: 21px;
+  }
+  .world .eyebrow {
+    font-size: 10px;
+  }
+  .story,
+  .scenes {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .story {
+    padding: 30px 0 16px;
+  }
+  .story h2 {
+    margin: 0;
+  }
+  .ecos-da-ultima-torre .scenes {
+    display: flex;
+    overflow: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 14px;
+  }
+  .ecos-da-ultima-torre .scene:nth-child(n) {
+    flex: 0 0 76%;
+    scroll-snap-align: start;
+    margin: 0;
+  }
+  .maroven .stage {
+    min-height: 0;
+    padding: 14px 0 32px;
+  }
+  .maroven .scenery {
+    top: 62px;
+    height: auto;
+    object-fit: contain;
+  }
+  .maroven .pitch {
+    padding-top: 44vw;
+  }
+  .maroven .back {
+    margin: 0;
+  }
+  .maroven .landscape:after {
+    background: linear-gradient(0deg, #190f22 20%, transparent 46%);
+  }
+}

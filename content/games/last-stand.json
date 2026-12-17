@@ -4,7 +4,7 @@
   "published": true,
   "featured": true,
   "order": 2,
-  "status": "Em teste",
+  "status": "Disponível",
   "platforms": "Android",
   "genre": "Tower Defense",
   "summary": "Proteja a última esperança da humanidade.",
@@ -16,5 +16,6 @@
     "/media/05-cartas.png"
   ],
   "privacy_url": "https://gustrix.com.br/privacidade/last-stand/",
-  "terms_url": "https://gustrix.com.br/termos/last-stand/"
+  "terms_url": "https://gustrix.com.br/termos/last-stand/",
+  "play_url": "https://play.google.com/store/apps/details?id=com.gustrixstudio.laststand"
 }

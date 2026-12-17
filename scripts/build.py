@@ -22,7 +22,7 @@ def shell(title,body,base='',desc='Jogos independentes de RPG, sobrevivência e 
 def gamecard(g,i):return f'''<a class="game-card" href="jogos/{e(g['slug'])}.html"><div class="game-art"><img src="{media(g['cover'])}" alt="{e(g['title'])}" loading="lazy"><span class="status">{e(g['status'])}</span><span class="open-arrow">↗</span></div><div class="game-caption"><div><h3>{e(g['title'])}</h3><p>{e(g['genre'])} <span>·</span> {e(g['platforms'])}</p></div></div></a>'''
 featured = sorted(G, key=lambda game: not game.get('featured'))
 slides = ''.join(f"""
-<a class="portal-slide" href="jogos/{e(game['slug'])}.html" {'hidden' if i else ''}>
+<a class="portal-slide" href="jogos/{e(game['slug'])}.html" {'inert' if i else ''}>
   <img src="{media(game['cover'])}" alt="" draggable="false">
   <div class="portal-caption">
     <span class="eyebrow">{e(game['genre'])} · {e(game['platforms'])}</span>
@@ -50,11 +50,58 @@ body=f"""
   </div>
 </section>"""
 (D/'index.html').write_text(shell('Início',body))
+worlds = {
+    'ecos-da-ultima-torre': ('Das ruas de Valdora ao topo da torre', ['Valdora', 'Combate por turnos', 'Equipamentos']),
+    'last-stand': ('Defenda a cápsula', ['A linha de defesa', 'Sobreviventes', 'Cartas de melhoria']),
+    'maroven': ('Três formas para uma jornada', []),
+}
+
+def game_page(g, buttons, legal):
+    slug = g['slug']
+    heading, labels = worlds.get(slug, ('Sobre o jogo', []))
+    artwork = '/media/Cápsula verde entre sobreviventes.png' if slug == 'last-stand' else g['cover']
+    shots = []
+    for i, image in enumerate(g.get('gallery', [])):
+        label = e(labels[i] if i < len(labels) else f'Captura {i+1}')
+        src = media(image, '../')
+        shots.append(f"""
+          <button class="scene" data-image="{src}" aria-label="Ampliar {label}">
+            <img src="{src}" alt="{label}" loading="lazy">
+            <span>{label} <b>↗</b></span>
+          </button>""")
+    modes = ''
+    if slug == 'maroven':
+        modes = """
+          <div class="modes">
+            <details open><summary>Captura</summary><p>Explore cada região em busca de criaturas exclusivas. Escolha quando gastar seus catalisadores, pois as tentativas são limitadas.</p></details>
+            <details><summary>Campanha</summary><p>Troque de forma durante o combate para escapar de um ataque ou usar a habilidade certa contra o chefe.</p></details>
+            <details><summary>Arena Draft</summary><p>Escolha uma entre três criaturas, monte seu conjunto de habilidades e escolha uma relíquia a cada vitória.</p></details>
+          </div>"""
+    return f"""
+      <article class="world {e(slug)}">
+        <div class="landscape">
+          <img class="scenery" src="{media(artwork,'../')}" alt="">
+          <div class="stage">
+            <a class="back" href="../index.html#jogos">← Todos os jogos</a>
+            <div class="pitch">
+              <div class="eyebrow">{e(g['genre'])} · {e(g['platforms'])} · {e(g['status'])}</div>
+              <h1>{e(g['title'])}</h1>
+              <p>{e(g['summary'])}</p>
+              <div class="buttons">{buttons}</div>
+            </div>
+          </div>
+        </div>
+        <div class="chapter">
+          <div class="story"><h2>{e(heading)}</h2><div>{paragraphs(g['description'])}</div></div>
+          <div class="scenes">{''.join(shots)}</div>{modes}
+          <div class="legal">{legal}</div>
+        </div>
+      </article>"""
+
 for g in G:
- b='../';buttons=''.join(f'<a class="button" href="{e(url(g.get(k)))}" target="_blank" rel="noopener noreferrer">{label} ↗</a>' for k,label in [('play_url','Google Play'),('web_url','Jogar na web')] if g.get(k))
- gallery=''.join(f'<button class="gallery-image" data-image="{media(x,b)}" aria-label="Ampliar captura {i+1}"><img src="{media(x,b)}" alt="{e(g["title"])} — captura {i+1}" loading="lazy"></button>' for i,x in enumerate(g.get('gallery',[])))
+ b='../';buttons=''.join(f'<a class="button" href="{e(url(g.get(k)))}" target="_blank" rel="noopener noreferrer">{label} ↗</a>' for k,label in [('play_url','Baixar no Google Play'),('web_url','Jogar na web')] if g.get(k))
  legal=' · '.join(f'<a href="{e(url(g.get(k)))}">{label}</a>' for k,label in [('privacy_url','Privacidade'),('terms_url','Termos de Serviço')] if g.get(k))
- content=f'''<section class="detail section"><a class="back" href="../index.html#jogos">← Todos os jogos</a><div class="detail-grid"><div><p class="eyebrow">{e(g['genre'])} / {e(g['platforms'])}</p><h1>{e(g['title'])}</h1><span class="pill">{e(g['status'])}</span><h2 class="summary">{e(g['summary'])}</h2>{paragraphs(g['description'])}<div class="buttons">{buttons}</div><div class="legal">{legal}</div></div><img class="detail-cover" src="{media(g['cover'],b)}" alt="{e(g['title'])}"></div><div class="gallery">{gallery}</div></section>'''
+ content=game_page(g, buttons, legal)
  (D/'jogos').mkdir(exist_ok=True);(D/'jogos'/f'{g["slug"]}.html').write_text(shell(g['title'],content,b,g['summary']))
 for n in N:
  cover=f'<img class="article-cover" src="{media(n["cover"],"../")}" alt="{e(n["title"])}">' if n.get('cover') else ''

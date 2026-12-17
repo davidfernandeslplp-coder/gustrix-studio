@@ -26,7 +26,7 @@ if (stories) {
   };
   const show = (index) => {
     current = (index + slides.length) % slides.length;
-    slides.forEach((s, i) => (s.hidden = i !== current));
+    slides.forEach((s, i) => (s.inert = i !== current));
     dots.forEach((d, i) =>
       d.setAttribute("aria-pressed", String(i === current)),
     );

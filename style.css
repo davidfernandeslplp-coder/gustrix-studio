@@ -897,3 +897,14 @@ dialog img {
     padding: 25px 0;
   }
 }
+.arcana .reading {
+ display:grid;grid-template-columns:1fr 235px;gap:50px;align-items:center;
+ max-width:690px;text-align:left;padding-top:26px;
+}
+.arcana .scene img{border-radius:12px;outline:1px solid #efbf7d;outline-offset:4px;box-shadow:0 0 50px #973aac55}
+.arcana .scene span{margin-top:8px}
+@media(max-width:680px){
+.arcana .reading{display:flex;flex-direction:column;text-align:center;gap:10px;padding-top:8px}
+.arcana .reading .scene{width:min(72vw,250px)}
+.arcana .reading h2{font-size:27px}
+}

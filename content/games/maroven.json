@@ -10,7 +10,7 @@
   "summary": "Capture criaturas e assuma suas formas em batalha.",
   "description": "Escolha três criaturas para levar à aventura. Alterne entre elas, combine habilidades e grave marcas para enfrentar os chefes da campanha.\n\nNa Arena Draft, escolha uma criatura e construa uma estratégia nova a cada vitória.",
   "cover": "/media/maroven.png",
-  "gallery": [],
+  "gallery": ["/media/maroven-expedicoes.webp", "/media/maroven-campanha.webp", "/media/maroven-draft.webp"],
   "play_url": "",
   "web_url": "",
   "privacy_url": "https://gustrix.com.br/privacidade/maroven/",

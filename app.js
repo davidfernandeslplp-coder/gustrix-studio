@@ -90,7 +90,7 @@ if (stories) {
 const gameNav = document.querySelector(".world nav");
 if (gameNav) {
   const panels = [
-    ...document.querySelectorAll(".world .scene, .world .reading"),
+    ...document.querySelectorAll(".world:not(.maroven) .scene, .world .reading"),
   ];
   if (!gameNav.children.length) {
     panels.forEach((panel, i) => {

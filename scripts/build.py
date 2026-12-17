@@ -18,7 +18,7 @@ def load(folder):
  assert len({x['slug'] for x in out})==len(out),'Endereços duplicados'
  return out
 G=sorted(load('games'),key=lambda x:x.get('order',10));N=sorted(load('posts'),key=lambda x:str(x.get('date','')),reverse=True)
-def shell(title,body,base='',desc='Jogos independentes de RPG, sobrevivência e estratégia.'):return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · {e(S['title'])}</title><meta name="description" content="{e(desc)}"><meta name="theme-color" content="#101313"><link rel="icon" href="{base}media/logo.png"><link rel="stylesheet" href="{base}style.css?v=b249f42"></head><body><a class="skip" href="#main">Pular para o conteúdo</a><header><a class="brand" href="{base}index.html" aria-label="Gustrix Studio — início"><img src="{media(S.get('logo'),base)}" alt=""><span>GUSTRIX<small>STUDIO</small></span></a></header><main id="main">{body}</main><footer><a class="footer-brand" href="{base}index.html">GUSTRIX <small>STUDIO</small></a><a href="{base}legal/">Privacidade e termos</a><a href="{base}index.html#contato">Contato</a><a href="{base}admin.html">Área do estúdio ↗</a></footer><dialog id="lightbox"><button aria-label="Fechar imagem" class="close">×</button><img alt="Captura ampliada do jogo"></dialog><script src="{base}app.js?v=b249f42" defer></script></body></html>'''
+def shell(title,body,base='',desc='Jogos independentes de RPG, sobrevivência e estratégia.'):return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · {e(S['title'])}</title><meta name="description" content="{e(desc)}"><meta name="theme-color" content="#101313"><link rel="icon" href="{base}media/logo.png"><link rel="stylesheet" href="{base}style.css?v=maroven2"></head><body><a class="skip" href="#main">Pular para o conteúdo</a><header><a class="brand" href="{base}index.html" aria-label="Gustrix Studio — início"><img src="{media(S.get('logo'),base)}" alt=""><span>GUSTRIX<small>STUDIO</small></span></a></header><main id="main">{body}</main><footer><a class="footer-brand" href="{base}index.html">GUSTRIX <small>STUDIO</small></a><a href="{base}legal/">Privacidade e termos</a><a href="{base}index.html#contato">Contato</a><a href="{base}admin.html">Área do estúdio ↗</a></footer><dialog id="lightbox"><button aria-label="Fechar imagem" class="close">×</button><img alt="Captura ampliada do jogo"></dialog><script src="{base}app.js?v=maroven2" defer></script></body></html>'''
 def gamecard(g,i):return f'''<a class="game-card" href="jogos/{e(g['slug'])}.html"><div class="game-art"><img src="{media(g['cover'])}" alt="{e(g['title'])}" loading="lazy"><span class="status">{e(g['status'])}</span><span class="open-arrow">↗</span></div><div class="game-caption"><div><h3>{e(g['title'])}</h3><p>{e(g['genre'])} <span>·</span> {e(g['platforms'])}</p></div></div></a>'''
 featured = sorted(G, key=lambda game: not game.get('featured'))
 slides = ''.join(f"""
@@ -53,7 +53,7 @@ body=f"""
 worlds = {
     'ecos-da-ultima-torre': ('Das ruas de Valdora ao topo da torre', ['Valdora', 'Combate por turnos', 'Equipamentos']),
     'last-stand': ('Defenda a cápsula', ['A linha de defesa', 'Sobreviventes', 'Cartas de melhoria']),
-    'maroven': ('Três formas para uma jornada', []),
+    'maroven': ('Três formas para uma jornada', ['Mapa das expedições', 'Duelo de campanha', 'Escolha no Draft']),
 }
 
 def game_page(g, buttons, legal):
@@ -66,10 +66,12 @@ def game_page(g, buttons, legal):
     back = '<a class="return" href="../index.html#jogos">← Todos os jogos</a>'
     labels = worlds.get(slug, ('', []))[1]
     gallery = ''
+    frames = []
     for i, image in enumerate(g.get('gallery', [])):
         label = e(labels[i] if i < len(labels) else f'Captura {i+1}')
         src = media(image,'../')
-        gallery += f'<button class="scene" data-image="{src}" aria-label="Ampliar {label}"><img src="{src}" alt="{label}"><span>⤢ &nbsp; {label}</span></button>'
+        frames.append(f'<button class="scene" data-image="{src}" aria-label="Ampliar {label}"><img src="{src}" alt="{label}"><span>⤢ &nbsp; {label}</span></button>')
+    gallery = ''.join(frames)
     if slug == 'ecos-da-ultima-torre':
         embers = ''.join(f'<i style="left:{(n*37)%100}%;bottom:{n*13%66}%;animation-delay:-{n*.73}s"></i>' for n in range(38))
         body = f"""
@@ -93,10 +95,10 @@ def game_page(g, buttons, legal):
           ('Campanha','Três formas, um só corpo','Entre em combate com três criaturas. Assuma a forma de uma delas e troque no meio da luta para combinar ataques, escapar de golpes e enfrentar os chefes.'),
           ('Arena Draft','Uma escolha a cada vitória','Escolha uma entre três criaturas, equipe quatro habilidades e grave quatro marcas. A cada vitória, escolha uma relíquia para sobreviver ao próximo duelo.')]
         runes = ''.join(f'<button aria-pressed="{str(i==0).lower()}"><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="{path}"/></svg></b>{paths[i][0]}</button>' for i,path in enumerate(['M24 4 41 24 24 44 7 24Z M7 24Q24 5 41 24Q24 43 7 24Z M24 19 28 24 24 29 20 24Z','M6 40 24 6 42 40Z M14 40 24 21 34 40 M17 20 24 26 31 20','M9 6 39 36M39 6 9 36M6 28 20 42M28 42 42 28M24 4 28 10 24 16 20 10Z']))
-        panels = ''.join(f'<div class="reading" {"" if i==0 else "hidden"}><h2>{heading}</h2><p>{copy}</p></div>' for i,(_,heading,copy) in enumerate(paths))
+        panels = ''.join(f'<div class="reading" {"" if i==0 else "hidden"}><div><h2>{heading}</h2><p>{copy}</p></div>{frames[i] if i<len(frames) else ""}</div>' for i,(_,heading,copy) in enumerate(paths))
         body = f"""{back}<h1 class="oracle"><img src="{art}" alt="{title}"></h1>
         <section class="arcana"><small>{meta}</small><p>{intro}</p>
-        <nav aria-label="Modos de jogo">{runes}</nav><div aria-live="polite">{panels}</div>{buttons}</section>{gallery}"""
+        <nav aria-label="Modos de jogo">{runes}</nav><div aria-live="polite">{panels}</div>{buttons}</section>{''.join(frames[3:])}"""
     else:
         body = f'{back}<section class="journal"><div><h1>{title}</h1>{intro}{story}{buttons}</div><img src="{art}" alt=""></section>{gallery}'
     return f'<article class="world {e(slug)}">{body}<div class="legal">{legal}</div></article>'

@@ -21,3 +21,15 @@ A central /legal/ reúne pares de arquivos HTML em content/legal/<jogo>/. Edite 
 | Maroven | https://gustrix.com.br/privacidade/maroven/ | https://gustrix.com.br/termos/maroven/ |
 
 A seção de exclusão do Maroven fica em /privacidade/maroven/#exclusao. Após publicar, teste cada endereço antes de trocar os links no Google Play. Preserve as páginas antigas para versões instaladas. O arquivo app-ads.txt é copiado para a raiz do site em cada publicação.
+
+## Idiomas e divulgação
+
+Execute `python scripts/build.py` e sirva `dist` na raiz de um servidor HTTP.
+A página inicial, os jogos e as notícias têm versões pt, en, es, ru, de, fr e ja.
+Para cada texto novo, inclua em `scripts/translations.txt` uma linha com as sete versões nessa ordem, separadas por |. Conteúdo sem tradução continua em português. As políticas e os termos permanecem em português.
+O build gera sitemap.xml, robots.txt, URLs canônicas, alternates e prévias de compartilhamento.
+
+## Estatísticas opcionais
+
+Em Estúdio e contato, informe o ID público de medição G-… no campo Google Analytics 4. Deixe vazio para desativar. Antes de ativar, revise o aviso de privacidade do site e as configurações da propriedade.
+Após a permissão do visitante, a integração registra visualizações e eventos game_click (banner ou catálogo) e google_play_click (saída para a loja). Os parâmetros game e source_area identificam o jogo e a origem. O visitante pode rever a escolha no rodapé em Estatísticas.

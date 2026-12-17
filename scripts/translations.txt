@@ -1,0 +1,80 @@
+Início|Home|Inicio|Главная|Startseite|Accueil|ホーム
+Conheça nossos diversos jogos e estilos.|Explore our games.|Descubre nuestros juegos.|Наши игры|Entdecke unsere Spiele.|Découvrez nos jeux.|ゲーム一覧
+Jogos independentes de RPG, sobrevivência e estratégia.|Independent RPG, survival and strategy games.|Juegos independientes de rol, supervivencia y estrategia.|Независимые ролевые игры, стратегии и игры на выживание.|Unabhängige Rollen-, Survival- und Strategiespiele.|Jeux indépendants de rôle, de survie et de stratégie.|インディーRPG・サバイバル・戦略ゲーム。
+Conhecer o jogo|Explore game|Ver juego|Об игре|Zum Spiel|Découvrir le jeu|ゲームの詳細
+Disponível|Available|Disponible|Доступно|Verfügbar|Disponible|配信中
+Teste fechado|Closed test|Prueba cerrada|Закрытый тест|Geschlossener Test|Test fermé|クローズドテスト
+RPG por turnos|Turn-based RPG|RPG por turnos|Пошаговая RPG|Rundenbasiertes RPG|RPG au tour par tour|ターン制RPG
+RPG de ação|Action RPG|RPG de acción|Экшен-RPG|Action-RPG|RPG d’action|アクションRPG
+Novidades|News|Noticias|Новости|Neuigkeiten|Actualités|ニュース
+Estúdio|Studio|Estudio|Студия|Studio|Studio|スタジオ
+Uma nova jornada.|A new journey.|Un nuevo viaje.|Новое путешествие.|Eine neue Reise.|Un nouveau voyage.|新たな旅。
+Um estúdio individual e independente brasileiro, trazendo ao mundo jogos que um dia foram sonhos, sejam bem vindos a essa jornada.|I’m a solo indie developer from Brazil, bringing the games I once dreamed of to life. Welcome along.|Desde Brasil, desarrollo en solitario los juegos que un día soñé. Te doy la bienvenida a esta aventura.|Я независимый разработчик из Бразилии. В одиночку создаю игры, о которых когда-то мечтал. Добро пожаловать!|Als Solo-Entwickler aus Brasilien verwirkliche ich die Spiele, von denen ich einst träumte. Willkommen auf dieser Reise!|Développeur indépendant au Brésil, je crée en solo les jeux dont je rêvais. Bienvenue dans cette aventure !|ブラジルで一人、かつて夢見たゲームを形にしています。この旅へようこそ。
+Privacidade e termos|Privacy and terms (PT)|Privacidad y términos (PT)|Конфиденциальность и условия (PT)|Datenschutz und Bedingungen (PT)|Confidentialité et conditions (PT)|プライバシーと利用規約（ポルトガル語）
+Privacidade|Privacy (PT)|Privacidad (PT)|Конфиденциальность (PT)|Datenschutz (PT)|Confidentialité (PT)|プライバシー（PT）
+Termos de Serviço|Terms (PT)|Términos (PT)|Условия (PT)|Bedingungen (PT)|Conditions (PT)|利用規約（PT）
+Área do estúdio|Studio admin|Administración|Управление|Verwaltung|Administration|管理画面
+Contato|Contact|Contacto|Контакты|Kontakt|Contact|お問い合わせ
+Fale com a Gustrix|Contact Gustrix|Contacta con Gustrix|Связаться с Gustrix|Gustrix kontaktieren|Contacter Gustrix|Gustrixへのお問い合わせ
+Copiar e-mail|Copy email|Copiar correo|Скопировать адрес|E-Mail kopieren|Copier l’adresse|メールアドレスをコピー
+Copiado ✓|Copied ✓|Copiado ✓|Скопировано ✓|Kopiert ✓|Copié ✓|コピーしました ✓
+Copie o texto selecionado|Copy the selected text|Copia el texto seleccionado|Скопируйте выделенный текст|Markierten Text kopieren|Copiez le texte sélectionné|選択したテキストをコピー
+Abrir aplicativo de e-mail|Open email app|Abrir aplicación de correo|Открыть почту|E-Mail-App öffnen|Ouvrir la messagerie|メールアプリを開く
+Todos os jogos|All games|Todos los juegos|Все игры|Alle Spiele|Tous les jeux|ゲーム一覧
+Baixar no Google Play|Get it on Google Play|Descargar en Google Play|Скачать в Google Play|Bei Google Play laden|Télécharger sur Google Play|Google Play で入手
+A última luz de Avarin ainda resiste.|Avarin’s last light still burns.|La última luz de Avarin aún resiste.|Последний свет Аварина ещё горит.|Avarins letztes Licht brennt noch.|La dernière lumière d’Avarin brille encore.|アヴァリン最後の灯はまだ消えていない。
+Crônicas de Avarin|Chronicles of Avarin|Crónicas de Avarin|Хроники Аварина|Chroniken von Avarin|Chroniques d’Avarin|アヴァリン年代記
+Das ruas de Valdora|From Valdora’s streets|De las calles de Valdora|От улиц Валдоры|Von Valdoras Straßen|Des rues de Valdora|ヴァルドラの街から
+ao topo da torre|to the tower summit|a la cima de la torre|до вершины башни|zur Turmspitze|au sommet de la tour|塔の頂へ
+Prepare-se em Valdora, explore masmorras e desafie os 50 andares da Última Torre.|Gear up in Valdora, explore dungeons and climb all 50 floors of the Last Tower.|Prepárate en Valdora, explora mazmorras y supera los 50 pisos de la Última Torre.|Подготовьтесь в Валдоре, исследуйте подземелья и покорите 50 этажей Последней башни.|Rüste dich in Valdora aus, erkunde Verliese und erklimme die 50 Etagen des Letzten Turms.|Préparez-vous à Valdora, explorez les donjons et gravissez les 50 étages de la Dernière Tour.|ヴァルドラで装備を整え、ダンジョンを探索し、最後の塔の全50階に挑もう。
+Domine armas e magias pelo uso, encontre equipamentos raros e decida o que levar para o próximo confronto. Cada expedição é uma escolha entre voltar em segurança ou arriscar por mais.|Master weapons and spells through use and find rare gear. Decide what to bring, then whether to head back safely or risk another room.|Domina armas y hechizos con la práctica y encuentra equipo raro. Decide qué llevar y si volver a salvo o arriesgarte en otra sala.|Осваивайте оружие и магию на практике, ищите редкую экипировку. Решайте, что взять в бой и стоит ли рискнуть ради ещё одной комнаты.|Meistere Waffen und Zauber durch Übung und finde seltene Ausrüstung. Wähle dein Gepäck und entscheide, ob du sicher heimkehrst oder noch einen Raum wagst.|Maîtrisez armes et sorts par la pratique et trouvez des équipements rares. Choisissez quoi emporter et quand rentrer ou risquer une salle de plus.|武器や魔法は使うほど上達する。貴重な装備を見つけ、次の戦いに備えよう。無事に戻るか、もう一部屋進むかはあなた次第。
+Combate por turnos|Turn-based combat|Combate por turnos|Пошаговый бой|Rundenkampf|Combat au tour par tour|ターン制バトル
+Equipamentos|Equipment|Equipo|Снаряжение|Ausrüstung|Équipement|装備
+Proteja a última esperança da humanidade.|Protect humanity’s last hope.|Protege la última esperanza de la humanidad.|Защитите последнюю надежду человечества.|Beschütze die letzte Hoffnung der Menschheit.|Protégez le dernier espoir de l’humanité.|人類最後の希望を守れ。
+Base de operações|Operations base|Base de operaciones|Штаб|Einsatzzentrale|Base d’opérations|作戦基地
+Defenda a cápsula|Defend the capsule|Defiende la cápsula|Защитите капсулу|Verteidige die Kapsel|Défendez la capsule|カプセルを守れ
+Fortifique sua base e enfrente hordas de zumbis em Last Stand, onde cada onda coloca sua estratégia à prova.|Fortify your base against zombie hordes in Last Stand. Each wave puts your strategy to the test.|Fortifica tu base contra hordas de zombis en Last Stand. Cada oleada pone a prueba tu estrategia.|Укрепляйте базу в Last Stand. Каждая волна зомби испытывает вашу стратегию.|Befestige in Last Stand deine Basis gegen Zombiehorden. Jede Welle stellt deine Strategie auf die Probe.|Fortifiez votre base contre les hordes de zombies de Last Stand. Chaque vague met votre stratégie à l’épreuve.|Last Standで基地を強化してゾンビの群れに立ち向かおう。敵が押し寄せるたびに戦略が試される。
+Combine torres, habilidades e cartas de melhoria para enfrentar inimigos cada vez mais perigosos. Desbloqueie melhorias permanentes entre partidas e prepare-se para resistir por mais uma onda.|Combine towers, skills and upgrade cards against tougher foes. Unlock permanent upgrades between runs to survive another wave.|Combina torres, habilidades y cartas contra enemigos cada vez más fuertes. Desbloquea mejoras permanentes entre partidas para resistir otra oleada.|Сочетайте башни, навыки и карты усилений. Между боями открывайте постоянные улучшения, чтобы пережить следующую волну.|Kombiniere Türme, Fähigkeiten und Karten. Schalte zwischen Partien dauerhafte Verbesserungen frei, um die nächste Welle zu überstehen.|Combinez tours, compétences et cartes face à des ennemis toujours plus forts. Débloquez des améliorations permanentes entre les parties.|タワー、スキル、強化カードを組み合わせて強敵に挑もう。戦いの合間に恒久強化を解放し、次の波に備えよう。
+SISTEMA DE DEFESA|DEFENSE SYSTEM|SISTEMA DE DEFENSA|ОБОРОНА|ABWEHRSYSTEM|DÉFENSE|防衛システム
+A linha de defesa|Defense line|Línea de defensa|Линия обороны|Verteidigungslinie|Ligne de défense|防衛線
+Sobreviventes|Survivors|Supervivientes|Выжившие|Überlebende|Survivants|生存者
+Cartas de melhoria|Upgrade cards|Cartas de mejora|Карты усилений|Upgradekarten|Cartes d’amélioration|強化カード
+Capture criaturas e assuma suas formas em batalha.|Capture creatures and take their forms in battle.|Captura criaturas y adopta sus formas en batalla.|Ловите существ и принимайте их облик в бою.|Fange Kreaturen und nimm im Kampf ihre Gestalt an.|Capturez des créatures et prenez leur forme au combat.|生き物を捕まえ、その姿に変身して戦おう。
+Captura|Capture|Captura|Поимка|Fang|Capture|捕獲
+Campanha|Campaign|Campaña|Кампания|Kampagne|Campagne|攻略
+Arena Draft|Arena Draft|Draft de arena|Драфт|Arena-Draft|Draft|ドラフト
+Encontre sua próxima forma|Find your next form|Encuentra tu próxima forma|Найдите новый облик|Finde deine nächste Gestalt|Trouvez votre prochaine forme|次の姿を探そう
+Cada região abriga criaturas exclusivas. Você tem poucas tentativas de captura. Vale gastar um catalisador agora ou guardá-lo para um encontro raro?|Each region has unique creatures. Capture attempts are limited. Use a catalyst now or save it for a rare encounter?|Cada región tiene criaturas únicas. Los intentos son limitados. ¿Usas un catalizador ahora o lo guardas para un encuentro raro?|В каждом регионе свои существа. Попытки поимки ограничены. Использовать катализатор сейчас или приберечь для редкой встречи?|Jede Region hat eigene Kreaturen. Fangversuche sind begrenzt. Nutzt du den Katalysator jetzt oder sparst du ihn für eine seltene Begegnung auf?|Chaque région abrite des créatures uniques. Les essais sont limités. Utiliser un catalyseur ou le garder pour une rencontre rare ?|地域ごとに固有の生き物がいる。捕獲のチャンスは限られている。触媒を今使うか、珍しい出会いに備えるか？
+Uma criatura por combate|One creature per battle|Una criatura por combate|Одно существо на бой|Eine Kreatur pro Kampf|Une créature par combat|一戦につき一体
+Antes de cada duelo, escolha uma criatura e assuma sua forma até o fim da luta. Combine as habilidades dela para vencer os chefes da campanha.|Choose one creature before each duel and keep its form until the fight ends. Combine its skills to defeat campaign bosses.|Elige una criatura antes de cada duelo y conserva su forma hasta el final. Combina sus habilidades para derrotar a los jefes.|Перед дуэлью выберите одно существо и сохраняйте его облик до конца боя. Сочетайте навыки, чтобы победить боссов кампании.|Wähle vor jedem Duell eine Kreatur und behalte ihre Gestalt bis zum Schluss. Kombiniere ihre Fähigkeiten gegen die Bosse.|Choisissez une créature avant chaque duel et gardez sa forme jusqu’à la fin. Combinez ses talents pour vaincre les boss.|決闘の前に一体を選び、最後までその姿で戦おう。スキルを組み合わせてボスを倒そう。
+Uma escolha a cada vitória|A choice after every win|Una elección por victoria|Выбор после каждой победы|Nach jedem Sieg eine Wahl|Un choix à chaque victoire|勝利のたびに選択
+Escolha uma entre três criaturas, equipe quatro habilidades e grave quatro marcas. A cada vitória, escolha uma relíquia para sobreviver ao próximo duelo.|Pick one of three creatures, equip four skills and engrave four marks. After each win, pick a relic for the next duel.|Elige una de tres criaturas, equipa cuatro habilidades y graba cuatro marcas. Con cada victoria elige una reliquia.|Выберите одно из трёх существ, четыре навыка и четыре метки. После каждой победы выбирайте реликвию.|Wähle eine von drei Kreaturen, vier Fähigkeiten und vier Zeichen. Nach jedem Sieg wählst du ein Relikt.|Choisissez une créature sur trois, équipez quatre talents et gravez quatre marques. Chaque victoire offre une relique au choix.|三体から一体を選び、スキルを四つ装備し、印を四つ刻もう。勝つたびに遺物を一つ選べる。
+Mapa das expedições|Expedition map|Mapa de expediciones|Карта экспедиций|Expeditionskarte|Carte des expéditions|遠征マップ
+Duelo de campanha|Campaign duel|Duelo de campaña|Дуэль кампании|Kampagnenduell|Duel de campagne|決闘
+Escolha no Draft|Draft selection|Selección del Draft|Выбор в драфте|Draft-Auswahl|Choix du draft|ドラフト選択
+Um novo ponto de partida.|A fresh start.|Un nuevo comienzo.|Новое начало.|Ein neuer Anfang.|Un nouveau départ.|新たな出発。
+A Gustrix agora tem um lugar para reunir seus mundos.|The worlds of Gustrix now share a home.|Los mundos de Gustrix ya tienen un hogar.|Миры Gustrix обрели общий дом.|Die Welten von Gustrix haben ein Zuhause.|Les mondes de Gustrix ont trouvé leur place.|Gustrixの世界が一つの場所に集まりました。
+Este é o espaço da Gustrix Studio. Por aqui, você acompanha os jogos, as novidades e o que estamos construindo.|Welcome to Gustrix Studio. Follow our games, news and work in progress here.|Aquí encontrarás los juegos, las noticias y los proyectos de Gustrix Studio.|Здесь вы найдёте игры, новости и проекты Gustrix Studio.|Hier findest du Spiele, Neuigkeiten und Projekte von Gustrix Studio.|Retrouvez ici les jeux, actualités et projets de Gustrix Studio.|Gustrix Studioのゲーム、ニュース、開発情報をお届けします。
+Nossa jornada começa com Ecos da Última Torre, um RPG por turnos em fase de testes. Aos poucos, compartilharemos mais sobre o desenvolvimento e os próximos passos.|We begin with Ecos da Última Torre, a turn-based RPG in testing. We’ll share development updates as we go.|Empezamos con Ecos da Última Torre, un RPG por turnos en pruebas. Compartiremos nuestros avances.|Мы начинаем с Ecos da Última Torre, пошаговой RPG на стадии тестирования. Будем делиться новостями разработки.|Wir starten mit Ecos da Última Torre, einem rundenbasierten RPG in der Testphase. Wir halten euch auf dem Laufenden.|Nous commençons avec Ecos da Última Torre, un RPG au tour par tour en test. Nous partagerons nos avancées.|最初の作品はテスト中のターン制RPG『Ecos da Última Torre』です。開発の進捗をお伝えしていきます。
+Bem-vindo. — Gustavo|Welcome. — Gustavo|Bienvenido. — Gustavo|Добро пожаловать! — Gustavo|Willkommen. — Gustavo|Bienvenue. — Gustavo|ようこそ。— Gustavo
+Pausar troca automática|Pause slideshow|Pausar carrusel|Пауза|Diashow anhalten|Pause|一時停止
+Retomar troca automática|Resume slideshow|Reanudar carrusel|Продолжить|Fortsetzen|Reprendre|再生
+Em breve|Coming soon|Próximamente|Скоро|Demnächst|Bientôt|近日公開
+Pular para o conteúdo|Skip to content|Ir al contenido|К содержанию|Zum Inhalt|Aller au contenu|本文へ
+Estatísticas|Analytics|Estadísticas|Статистика|Statistik|Statistiques|統計
+Permitir que o Google Analytics registre páginas vistas e cliques para a Gustrix?|Allow Google Analytics to measure page views and clicks for Gustrix?|¿Permitir a Google Analytics medir visitas y clics para Gustrix?|Разрешить Google Analytics считать просмотры и клики для Gustrix?|Darf Google Analytics Seitenaufrufe und Klicks für Gustrix messen?|Autoriser Google Analytics à mesurer les vues et les clics pour Gustrix ?|Google AnalyticsでGustrixのページ閲覧とクリックを計測してもよろしいですか？
+Permitir|Allow|Permitir|Разрешить|Erlauben|Accepter|許可
+Recusar|Decline|Rechazar|Отказаться|Ablehnen|Refuser|拒否
+Captura ampliada do jogo|Enlarged game screenshot|Captura ampliada|Скриншот игры|Spielbild|Capture agrandie|拡大画像
+Ampliar |Enlarge |Ampliar |Увеличить |Vergrößern: |Agrandir |拡大：
+Cenas da jornada|Journey scenes|Escenas del viaje|Сцены путешествия|Reiseszenen|Scènes de voyage|旅の場面
+Fechar contato|Close contact panel|Cerrar contacto|Закрыть контакты|Kontakt schließen|Fermer le contact|連絡先を閉じる
+Fechar imagem|Close image|Cerrar imagen|Закрыть изображение|Bild schließen|Fermer l’image|画像を閉じる
+Gustrix Studio — início|Gustrix Studio — Home|Gustrix Studio — Inicio|Gustrix Studio — Главная|Gustrix Studio — Start|Gustrix Studio — Accueil|Gustrix Studio — ホーム
+Jogos em destaque|Featured games|Juegos destacados|Избранные игры|Spiele im Fokus|Jeux à la une|注目のゲーム
+Modos de jogo|Game modes|Modos de juego|Режимы игры|Spielmodi|Modes de jeu|ゲームモード
+Mostrar |Show |Mostrar |Показать |Anzeigen: |Afficher |表示：
+Redes sociais|Social media|Redes sociales|Соцсети|Soziale Medien|Réseaux sociaux|ソーシャルメディア
+Telas da base|Base screens|Pantallas de la base|Экраны базы|Basisansichten|Écrans de la base|基地の画面
+abre em nova aba|opens in a new tab|se abre en otra pestaña|в новой вкладке|neuer Tab|nouvel onglet|新しいタブ
+carrossel|carousel|carrusel|карусель|Karussell|carrousel|カルーセル

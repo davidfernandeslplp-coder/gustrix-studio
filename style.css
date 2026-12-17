@@ -990,3 +990,51 @@ body > header {
   height: 42px;
   font-size: 26px;
 }
+
+.language {
+  position: absolute;
+  right: max(3%, (100% - 1240px) / 2);
+  padding: 10px;
+  color: var(--gold);
+  font: 600 14px system-ui;
+}
+.language select { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; }
+.language:focus-within { outline:2px solid var(--gold); }
+#stats {
+  position:fixed; z-index:50; bottom:16px; left:50%; transform:translateX(-50%);
+  width:min(94%,720px); background:#12191e; border:1px solid #efc16b77;
+  padding:16px; border-radius:12px; font-size:14px; box-shadow:0 8px 30px #000a;
+}
+#stats span { display:block; }
+#stats button { color:var(--gold); padding:10px; font:600 15px system-ui; }
+#stats-settings { font:inherit; }
+.stories:has([data-game="last-stand"]:not([inert])) { --gold:#46ffdc; }
+.stories:has([data-game="maroven"]:not([inert])) { --gold:#dfb4ff; }
+.stories { border-radius:14px; box-shadow:0 8px 42px color-mix(in srgb,var(--gold) 11%,transparent); transition:box-shadow .75s; }
+.portal-slide { border-color:color-mix(in srgb,var(--gold) 35%, transparent); }
+.portal-slide[data-game="last-stand"] { --tint:#071b1d; }
+.portal-slide[data-game="maroven"] { --tint:#211029; }
+.portal-slide[data-game="ecos-da-ultima-torre"] { --tint:#1c120d; }
+.portal-slide:after {
+  background:linear-gradient(90deg,var(--tint,#10161b) 25%,transparent 79%),linear-gradient(0deg,#080c11aa,transparent 40%);
+}
+.portal-slide:before {
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(circle at 73% 72%,var(--gold) 0 1px,transparent 2px),
+             radial-gradient(circle at 89% 52%,var(--gold) 0 1px,transparent 2px),
+             radial-gradient(circle at 63% 88%,var(--gold) 0 2px,transparent 3px);
+  opacity:.65;
+}
+.portal-slide[data-game="last-stand"]:before { background:linear-gradient(0deg,transparent 48%,#46ffdc33 50%,transparent 52%); mask-image:linear-gradient(90deg,transparent 45%,black); }
+@media(prefers-reduced-motion:no-preference){
+  .portal-slide:not([inert]):before { animation:glints 5s ease-in-out infinite; }
+  @keyframes glints { 0%,100% {opacity:0} 50% {opacity:.85} 100% {transform:translateY(-28%)} }
+}
+.world .pitch small, .world h2, .news-row h3, .section h1, .section h2, .game-caption, .article h1 { overflow-wrap:anywhere; }
+@media(max-width:740px){
+ .portal-slide:after {background:linear-gradient(0deg,var(--tint,#10161b) 8%,#070911bb 52%,transparent 93%)}
+ .arcana nav button {font-size:clamp(12px,3.6vw,16px);overflow-wrap:anywhere}
+ .portal-caption .button {font-size:14px}
+ .world .legal {flex-wrap:wrap}
+ .news-row>* {min-width:0}
+}

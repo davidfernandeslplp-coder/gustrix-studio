@@ -195,6 +195,11 @@
           "type": "string"
         },
         {
+          "name": "analytics_id",
+          "label": "Google Analytics 4 (G-… opcional)",
+          "type": "string"
+        },
+        {
           "name": "logo",
           "label": "Logotipo",
           "type": "image"

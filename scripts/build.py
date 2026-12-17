@@ -53,7 +53,7 @@ body=f"""
 worlds = {
     'ecos-da-ultima-torre': ('Das ruas de Valdora ao topo da torre', ['Valdora', 'Combate por turnos', 'Equipamentos']),
     'last-stand': ('Defenda a cápsula', ['A linha de defesa', 'Sobreviventes', 'Cartas de melhoria']),
-    'maroven': ('Três formas para uma jornada', ['Mapa das expedições', 'Duelo de campanha', 'Escolha no Draft']),
+    'maroven': ('Uma criatura por combate', ['Mapa das expedições', 'Duelo de campanha', 'Escolha no Draft']),
 }
 
 def game_page(g, buttons, legal):
@@ -92,7 +92,7 @@ def game_page(g, buttons, legal):
     elif slug == 'maroven':
         paths = [
           ('Captura','Encontre sua próxima forma','Cada região abriga criaturas exclusivas. Você tem poucas tentativas de captura. Vale gastar um catalisador agora ou guardá-lo para um encontro raro?'),
-          ('Campanha','Três formas, um só corpo','Entre em combate com três criaturas. Assuma a forma de uma delas e troque no meio da luta para combinar ataques, escapar de golpes e enfrentar os chefes.'),
+          ('Campanha','Uma criatura por combate','Antes de cada duelo, escolha uma criatura e assuma sua forma até o fim da luta. Combine as habilidades dela para vencer os chefes da campanha.'),
           ('Arena Draft','Uma escolha a cada vitória','Escolha uma entre três criaturas, equipe quatro habilidades e grave quatro marcas. A cada vitória, escolha uma relíquia para sobreviver ao próximo duelo.')]
         runes = ''.join(f'<button aria-pressed="{str(i==0).lower()}"><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="{path}"/></svg></b>{paths[i][0]}</button>' for i,path in enumerate(['M24 4 41 24 24 44 7 24Z M7 24Q24 5 41 24Q24 43 7 24Z M24 19 28 24 24 29 20 24Z','M6 40 24 6 42 40Z M14 40 24 21 34 40 M17 20 24 26 31 20','M9 6 39 36M39 6 9 36M6 28 20 42M28 42 42 28M24 4 28 10 24 16 20 10Z']))
         panels = ''.join(f'<div class="reading" {"" if i==0 else "hidden"}><div><h2>{heading}</h2><p>{copy}</p></div>{frames[i] if i<len(frames) else ""}</div>' for i,(_,heading,copy) in enumerate(paths))

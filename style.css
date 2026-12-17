@@ -956,3 +956,37 @@ body > header {
   .brand img { width: 32px; }
   .socials { left: 4px; gap: 2px; }
 }
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 12px 0;
+  font-size: clamp(14px, 4vw, 16px);
+}
+.contact-row a { color: var(--gold); overflow-wrap: anywhere; }
+.copy-email {
+  padding: 9px 13px;
+  font: 600 14px system-ui;
+  border: 1px solid #efc16b60;
+  border-radius: 6px;
+}
+.copy-email:hover { background: #efc16b18; }
+#contact-panel {
+  width: min(92%, 500px);
+  padding: clamp(18px, 4vw, 30px);
+  border: 1px solid #efc16b60;
+  border-radius: 14px;
+  background: #101519;
+  color: var(--paper);
+}
+#contact-panel h2 { font: 28px Georgia; margin: 0 32px 16px 0; }
+#contact-panel form button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 42px;
+  height: 42px;
+  font-size: 26px;
+}

@@ -114,3 +114,36 @@ if (gameNav) {
   );
   if (controls.length) selectPanel(0);
 }
+
+const contactPanel = document.querySelector("#contact-panel");
+if (contactPanel?.showModal) {
+  document.querySelector("#show-contact").addEventListener("click", (event) => {
+    event.preventDefault();
+    contactPanel.showModal();
+  });
+  contactPanel.addEventListener("click", (event) => {
+    if (event.target !== contactPanel) return;
+    const rect = contactPanel.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) contactPanel.close();
+  });
+}
+document.querySelectorAll(".copy-email").forEach((button) => {
+  let timer;
+  button.addEventListener("click", async () => {
+    const address = button.previousElementSibling;
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      button.textContent = "Copiado ✓";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(address);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = "Copie o texto selecionado";
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => { button.textContent = "Copiar e-mail"; }, 3500);
+  });
+});

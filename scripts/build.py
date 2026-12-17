@@ -38,7 +38,15 @@ def social_links():
 
 SOCIALS = social_links()
 
-def shell(title,body,base='',desc='Jogos independentes de RPG, sobrevivência e estratégia.'):return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · {e(S['title'])}</title><meta name="description" content="{e(desc)}"><meta name="theme-color" content="#101313"><link rel="icon" href="{base}media/logo.png"><link rel="stylesheet" href="{base}style.css?v=social1"></head><body><a class="skip" href="#main">Pular para o conteúdo</a><header>{SOCIALS}<a class="brand" href="{base}index.html" aria-label="Gustrix Studio — início"><img src="{media(S.get('logo'),base)}" alt=""><span>GUSTRIX<small>STUDIO</small></span></a></header><main id="main">{body}</main><footer><a class="footer-brand" href="{base}index.html">GUSTRIX <small>STUDIO</small></a><a href="{base}legal/">Privacidade e termos</a><a href="{base}index.html#contato">Contato</a><a href="{base}admin.html">Área do estúdio ↗</a></footer><dialog id="lightbox"><button aria-label="Fechar imagem" class="close">×</button><img alt="Captura ampliada do jogo"></dialog><script src="{base}app.js?v=maroven2" defer></script></body></html>'''
+email = e(S['email'])
+contact_row = f"""<div class="contact-row"><a href="mailto:{email}">{email}</a>
+<button type="button" class="copy-email" aria-live="polite">Copiar e-mail</button></div>"""
+contact_dialog = f"""<dialog id="contact-panel" aria-labelledby="contact-title">
+<form method="dialog"><button aria-label="Fechar contato">×</button></form>
+<h2 id="contact-title">Fale com a Gustrix</h2>{contact_row}
+<a class="button" href="mailto:{email}">Abrir aplicativo de e-mail</a></dialog>"""
+
+def shell(title,body,base='',desc='Jogos independentes de RPG, sobrevivência e estratégia.'):return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · {e(S['title'])}</title><meta name="description" content="{e(desc)}"><meta name="theme-color" content="#101313"><link rel="icon" href="{base}media/logo.png"><link rel="stylesheet" href="{base}style.css?v=contact1"></head><body><a class="skip" href="#main">Pular para o conteúdo</a><header>{SOCIALS}<a class="brand" href="{base}index.html" aria-label="Gustrix Studio — início"><img src="{media(S.get('logo'),base)}" alt=""><span>GUSTRIX<small>STUDIO</small></span></a></header><main id="main">{body}</main><footer><a class="footer-brand" href="{base}index.html">GUSTRIX <small>STUDIO</small></a><a href="{base}legal/">Privacidade e termos</a><a href="mailto:{email}" aria-haspopup="dialog" id="show-contact">Contato</a><a href="{base}admin.html">Área do estúdio ↗</a></footer>{contact_dialog}<dialog id="lightbox"><button aria-label="Fechar imagem" class="close">×</button><img alt="Captura ampliada do jogo"></dialog><script src="{base}app.js?v=contact1" defer></script></body></html>'''
 def gamecard(g,i):return f'''<a class="game-card" href="jogos/{e(g['slug'])}.html"><div class="game-art"><img src="{media(g['cover'])}" alt="{e(g['title'])}" loading="lazy"><span class="status">{e(g['status'])}</span><span class="open-arrow">↗</span></div><div class="game-caption"><div><h3>{e(g['title'])}</h3><p>{e(g['genre'])} <span>·</span> {e(g['platforms'])}</p></div></div></a>'''
 featured = sorted(G, key=lambda game: not game.get('featured'))
 slides = ''.join(f"""
@@ -66,7 +74,7 @@ body=f"""
 <section class="section studio" id="studio">
   <h2>Uma nova jornada.</h2>
   <div id="contato">{paragraphs(S.get('about'))}
-    <a href="mailto:{e(S['email'])}">{e(S['email'])} ↗</a> {social}
+    {contact_row} {social}
   </div>
 </section>"""
 (D/'index.html').write_text(shell('Início',body))

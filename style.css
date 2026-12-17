@@ -908,3 +908,51 @@ dialog img {
 .arcana .reading .scene{width:min(72vw,250px)}
 .arcana .reading h2{font-size:27px}
 }
+
+body > header {
+  position: relative;
+  background: #090c0e;
+}
+.socials {
+  position: absolute;
+  left: max(3%, (100% - 1240px) / 2);
+  display: grid;
+  grid-template-columns: repeat(4, 40px);
+  gap: 6px;
+}
+.socials > * {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  height: 40px;
+  background: #efc16b09;
+  color: var(--gold);
+  border: 1px solid #efc16b40;
+  border-radius: 50%;
+}
+.socials svg { width: 19px; }
+.socials a:is(:hover, :focus-visible) {
+  background: var(--gold);
+  color: #101313;
+}
+.socials button:disabled {
+  color: #92979c;
+  background: transparent;
+  border-color: #ffffff20;
+  cursor: default;
+}
+@media (max-width: 660px) {
+  .socials {
+    grid-template-columns: repeat(2, 36px);
+    gap: 4px;
+    left: 10px;
+  }
+  .socials > * { height: 36px; }
+  .socials svg { width: 17px; }
+  body > header { min-height: 94px; }
+}
+@media (max-width: 375px) {
+  .brand { font-size: 16px; gap: 5px; }
+  .brand img { width: 32px; }
+  .socials { left: 4px; gap: 2px; }
+}

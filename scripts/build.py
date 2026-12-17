@@ -18,7 +18,27 @@ def load(folder):
  assert len({x['slug'] for x in out})==len(out),'Endereços duplicados'
  return out
 G=sorted(load('games'),key=lambda x:x.get('order',10));N=sorted(load('posts'),key=lambda x:str(x.get('date','')),reverse=True)
-def shell(title,body,base='',desc='Jogos independentes de RPG, sobrevivência e estratégia.'):return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · {e(S['title'])}</title><meta name="description" content="{e(desc)}"><meta name="theme-color" content="#101313"><link rel="icon" href="{base}media/logo.png"><link rel="stylesheet" href="{base}style.css?v=maroven2"></head><body><a class="skip" href="#main">Pular para o conteúdo</a><header><a class="brand" href="{base}index.html" aria-label="Gustrix Studio — início"><img src="{media(S.get('logo'),base)}" alt=""><span>GUSTRIX<small>STUDIO</small></span></a></header><main id="main">{body}</main><footer><a class="footer-brand" href="{base}index.html">GUSTRIX <small>STUDIO</small></a><a href="{base}legal/">Privacidade e termos</a><a href="{base}index.html#contato">Contato</a><a href="{base}admin.html">Área do estúdio ↗</a></footer><dialog id="lightbox"><button aria-label="Fechar imagem" class="close">×</button><img alt="Captura ampliada do jogo"></dialog><script src="{base}app.js?v=maroven2" defer></script></body></html>'''
+def social_links():
+    networks = [
+        ('YouTube', 'https://www.youtube.com/channel/UCHtkgpgfdahYTd-MgXxcbDQ',
+         'M23.5 6.3Q23 4.2 21 4Q12 3 3 4Q1 4.2.5 6.3Q-.5 12 .5 17.7Q1 19.8 3 20Q12 21 21 20Q23 19.8 23.5 17.7Q24.5 12 23.5 6.3ZM9.6 8.3 16 12l-6.4 3.7Z'),
+        ('TikTok', 'https://www.tiktok.com/@gustrixstudio?is_from_webapp=1&sender_device=pc',
+         'M13 1h4c.3 3.2 2 5 5.2 5.4v4a10 10 0 0 1-5.2-1.6v7.4a7.4 7.4 0 1 1-6.4-7.3v4.2a3.3 3.3 0 1 0 2.4 3.1Z'),
+        ('X', '', 'M1 2h6.6l5.6 7.5L19.7 2h2.4l-7.8 9L23 22h-6.6l-6-8L3.5 22H1l8.3-9.5ZM4.5 3.7l12.8 16.6h2.2L6.7 3.7Z'),
+        ('Discord', '', 'M20 4.5a20 20 0 0 0-5-1.6l-.6 1.4a18 18 0 0 0-4.8 0L9 2.9a20 20 0 0 0-5 1.6Q.2 10 0 17.8q2.7 2.1 6.2 3.2l1.3-2.1-2.1-1 .5-.4q6.1 2.8 12.2 0l.5.4-2.1 1 1.3 2.1q3.5-1.1 6.2-3.2Q23.8 10 20 4.5ZM6 13a2 2.4 0 1 1 4 0 2 2.4 0 1 1-4 0Zm8 0a2 2.4 0 1 1 4 0 2 2.4 0 1 1-4 0Z')
+    ]
+    items = []
+    for name, link, path in networks:
+        icon = f'<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="{path}"/></svg>'
+        if link:
+            items.append(f'<a href="{e(link)}" target="_blank" rel="noopener noreferrer" aria-label="{name} (abre em nova aba)" title="{name}">{icon}</a>')
+        else:
+            items.append(f'<button type="button" disabled aria-label="{name} — Em breve" title="{name} — Em breve">{icon}</button>')
+    return '<nav class="socials" aria-label="Redes sociais">' + ''.join(items) + '</nav>'
+
+SOCIALS = social_links()
+
+def shell(title,body,base='',desc='Jogos independentes de RPG, sobrevivência e estratégia.'):return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · {e(S['title'])}</title><meta name="description" content="{e(desc)}"><meta name="theme-color" content="#101313"><link rel="icon" href="{base}media/logo.png"><link rel="stylesheet" href="{base}style.css?v=social1"></head><body><a class="skip" href="#main">Pular para o conteúdo</a><header>{SOCIALS}<a class="brand" href="{base}index.html" aria-label="Gustrix Studio — início"><img src="{media(S.get('logo'),base)}" alt=""><span>GUSTRIX<small>STUDIO</small></span></a></header><main id="main">{body}</main><footer><a class="footer-brand" href="{base}index.html">GUSTRIX <small>STUDIO</small></a><a href="{base}legal/">Privacidade e termos</a><a href="{base}index.html#contato">Contato</a><a href="{base}admin.html">Área do estúdio ↗</a></footer><dialog id="lightbox"><button aria-label="Fechar imagem" class="close">×</button><img alt="Captura ampliada do jogo"></dialog><script src="{base}app.js?v=maroven2" defer></script></body></html>'''
 def gamecard(g,i):return f'''<a class="game-card" href="jogos/{e(g['slug'])}.html"><div class="game-art"><img src="{media(g['cover'])}" alt="{e(g['title'])}" loading="lazy"><span class="status">{e(g['status'])}</span><span class="open-arrow">↗</span></div><div class="game-caption"><div><h3>{e(g['title'])}</h3><p>{e(g['genre'])} <span>·</span> {e(g['platforms'])}</p></div></div></a>'''
 featured = sorted(G, key=lambda game: not game.get('featured'))
 slides = ''.join(f"""

@@ -19,10 +19,12 @@
 #codex small{display:block;color:var(--c);text-align:left;font:12px system-ui;letter-spacing:.08em}
 #codex small b,.bars b{float:right}
 #codex .entry i,.stage i{display:block;aspect-ratio:16/15;background-size:400% 300%;width:88%;margin:auto;filter:drop-shadow(0 7px 5px #0008);transition:transform .3s}
-#codex .entry:before{content:"";position:absolute;z-index:-1;width:58%;aspect-ratio:1;border-radius:50%;border:3px double currentColor;outline:1px solid;outline-offset:5px;opacity:.2;left:21%;top:15%}
+#codex .portrait{display:block;position:relative;width:88%;margin:auto;transition:transform .3s}
+#codex .entry i{width:100%}
+#codex .portrait:before{content:"";position:absolute;z-index:-1;box-sizing:border-box;width:74%;aspect-ratio:1;border-radius:50%;border:3px double currentColor;outline:1px solid;outline-offset:5px;opacity:.2;left:50%;top:50%;transform:translate(-50%,-50%)}
 #codex .entry strong{display:block;color:#ffeed4;font:clamp(17px,1.6vw,24px) Georgia;margin:4px 0 6px;overflow-wrap:anywhere}
 #codex button:hover{color:#fff;border-color:var(--gold)}
-#codex .entry:hover i{transform:scale(1.08)}
+#codex .entry:hover .portrait{transform:scale(1.08)}
 #codex :is(.q4,.q5,.q6) i{filter:drop-shadow(0 0 3px var(--c))}
 #codex .q4 i{animation:aura 3s infinite alternate}
 @keyframes aura{to{filter:drop-shadow(0 0 9px #ffbd41)}}

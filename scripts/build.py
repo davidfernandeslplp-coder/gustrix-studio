@@ -178,6 +178,6 @@ for pack in (P/'best/packs').glob('*.zip'):
 path=D/'maroven/bestiario'
 path.mkdir(parents=True,exist_ok=True)
 title='Bestiário de Maroven'
-(path/'index.html').write_text(shell(title,'<link rel="stylesheet" href="/best/book.css?v=4"><div id="codex"><div class="crest"><a href="../../jogos/maroven.html">← MAROVEN</a><h1>Bestiário de Maroven</h1>✧ ── ◆ ── ✧</div><div id="indexBook"></div></div><script defer src="/best/book.js?v=4"></script>','../../',title))
+(path/'index.html').write_text(shell(title,'<link rel="stylesheet" href="/best/book.css?v=5"><div id="codex"><div class="crest"><a href="../../jogos/maroven.html">← MAROVEN</a><h1>Bestiário de Maroven</h1>✧ ── ◆ ── ✧</div><div id="indexBook"></div></div><script defer src="/best/book.js?v=5"></script>','../../',title))
 from publish import publish
 publish(D, S, G, N)

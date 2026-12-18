@@ -172,10 +172,12 @@ book.mkdir()
 for file in (P/'best').glob('*.*'):
     shutil.copy(file,book)
 for pack in (P/'best/packs').glob('*.zip'):
-    with ZipFile(pack) as z:z.extractall(book)
+    with ZipFile(pack) as z:
+        for asset in ('map.webp','r11.webp'):
+            if asset in z.namelist():z.extract(asset,book)
 path=D/'maroven/bestiario'
 path.mkdir(parents=True,exist_ok=True)
 title='Bestiário de Maroven'
-(path/'index.html').write_text(shell(title,'<link rel="stylesheet" href="/best/book.css?v=3"><div id="codex"><div class="crest"><a href="../../jogos/maroven.html">← MAROVEN</a><h1>Bestiário de Maroven</h1>✧ ── ◆ ── ✧</div><div id="indexBook"></div></div><script defer src="/best/book.js?v=3"></script>','../../',title))
+(path/'index.html').write_text(shell(title,'<link rel="stylesheet" href="/best/book.css?v=4"><div id="codex"><div class="crest"><a href="../../jogos/maroven.html">← MAROVEN</a><h1>Bestiário de Maroven</h1>✧ ── ◆ ── ✧</div><div id="indexBook"></div></div><script defer src="/best/book.js?v=4"></script>','../../',title))
 from publish import publish
 publish(D, S, G, N)

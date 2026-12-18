@@ -10,51 +10,33 @@
 #codex .tabs{display:flex;justify-content:center;border-bottom:1px solid #634d56}
 #codex .tabs button,#codex .count button{background:none;border:0;border-radius:0;color:#c2b4d3;padding:14px clamp(6px,3vw,42px)}
 #codex .tabs button[aria-pressed=true]{color:var(--gold);border-bottom:2px solid;background:linear-gradient(transparent,#ebbd7715)}
-#codex form{display:grid;grid-template-columns:1.45fr 1fr 1fr 1.45fr 1fr;gap:8px;margin-top:24px}
+#codex form{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:24px}
 #codex .count{display:flex;align-items:center;justify-content:space-between;color:#cabed7;font-size:14px}
 #codex .count button{padding-right:0}
 #codex .folio{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
 .q0{--c:#c9c7bd}.q1{--c:#78dbab}.q2{--c:#75bdff}.q3{--c:#c593ff}.q4{--c:#ffc15d}.q5{--c:#f6acff}.q6{--c:#ff6868}
-#codex .entry{position:relative;isolation:isolate;overflow:hidden;padding:13px 9px 19px;background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--c) 24%,#16101e),#171321 71%);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,#16121d);outline:1px solid #ffffff10;outline-offset:-5px;font-size:12px;transition:.2s}
+#codex .entry{text-align:center;border-radius:6px;font:500 12px/1.3 system-ui;position:relative;isolation:isolate;overflow:hidden;padding:13px 9px 19px;background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--c) 24%,#16101e),#171321 71%);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,#16121d);outline:1px solid #ffffff10;outline-offset:-5px;font-size:12px;}
 #codex small{display:block;color:var(--c);text-align:left;font:12px system-ui;letter-spacing:.08em}
 #codex small b,.bars b{float:right}
-#codex .entry i,.stage i{display:block;aspect-ratio:16/15;background-size:400% 300%;width:88%;margin:auto;filter:drop-shadow(0 7px 5px #0008);transition:transform .3s}
-#codex .portrait{display:block;position:relative;width:88%;margin:auto;transition:transform .3s}
+#codex .entry i{display:block;aspect-ratio:16/15;background-size:400% 300%;width:88%;margin:auto;filter:drop-shadow(0 7px 5px #0008);}
+#codex .portrait{display:block;position:relative;width:88%;margin:auto;}
 #codex .entry i{width:100%}
 #codex .portrait:before{content:"";position:absolute;z-index:-1;box-sizing:border-box;width:74%;aspect-ratio:1;border-radius:50%;border:3px double currentColor;outline:1px solid;outline-offset:5px;opacity:.2;left:50%;top:50%;transform:translate(-50%,-50%)}
 #codex .entry strong{display:block;color:#ffeed4;font:clamp(17px,1.6vw,24px) Georgia;margin:4px 0 6px;overflow-wrap:anywhere}
 #codex button:hover{color:#fff;border-color:var(--gold)}
-#codex .entry:hover .portrait{transform:scale(1.08)}
 #codex :is(.q4,.q5,.q6) i{filter:drop-shadow(0 0 3px var(--c))}
-#codex .q4 i{animation:aura 3s infinite alternate}
-@keyframes aura{to{filter:drop-shadow(0 0 9px #ffbd41)}}
-#codex .q5 i:after{content:"";display:block;height:100%;background:radial-gradient(#ffe0fd 1px,transparent 2px) 0 0/37px 41px,radial-gradient(ellipse,#ab7adccc,transparent 70%) 0 0/140% 130%;animation:mist 7s infinite alternate linear}
-@keyframes mist{to{background-position:30px -65px,100% 50%}}
 #codex dialog{padding:0;width:min(920px,96vw);max-width:none;max-height:88dvh;overflow:auto;background:#110e1d;border:1px solid #ae8560;color:#eee4ce;margin:auto}
 #codex dialog::backdrop{background:#060310db;backdrop-filter:blur(6px)}
 #codex .shut{position:absolute;top:6px;right:6px;font-size:23px;z-index:2;padding:3px 12px}
-.record,.atlas{display:grid;grid-template-columns:44% 56%;align-items:center}
+.atlas{display:grid;grid-template-columns:44% 56%;align-items:center}
 #codex dialog section{padding:34px 24px}
-.stage{background-size:cover;background-position:center;align-self:stretch;display:grid;align-content:center;min-height:400px}
-#codex .stage i{background-size:600% 400%;width:77%;position:relative}
-#codex .stage canvas{display:block;width:100%;height:auto;position:absolute;inset:0}
-.stage div{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
-#codex .stage button{padding:9px 7px;font-size:13px}
-#codex em{color:#dbbb8c;font:14px system-ui}
-#codex p{color:#cfc4dc;font:16px/1.45 Georgia}
-#codex .bars,#codex .spells{display:grid;grid-template-columns:1fr 1fr;gap:11px;font-size:13px;margin-top:15px}
-.bars u{display:block;margin-top:5px;height:3px;background:linear-gradient(90deg,var(--c) var(--v),#393148 var(--v))}
-.spells span{display:flex;align-items:center;gap:7px}
-.spells i{flex:none;width:33px;height:33px;background-size:800% 800%}
 .atlas>div{position:relative;background:url(map.webp) center/cover;aspect-ratio:2/3}
 #codex .atlas div button{position:absolute;transform:translate(-50%,-50%);border:1px solid var(--gold);border-radius:100%;width:32px;height:32px;padding:0}
 #codex .atlas section button{display:block;background:none;border:0;text-align:left;padding:8px}
 @media(max-width:740px){
 #codex form,#codex .folio{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#codex input{grid-column:1/-1}
-.record,.atlas{grid-template-columns:100%}
-#codex .stage{min-height:270px}
-#codex .stage i{width:min(55%,245px)}
+#codex form{grid-template-columns:1fr}
+.atlas{grid-template-columns:100%}
 #codex dialog section{padding:20px 13px}
 #codex .tabs button{font-size:13px}
 #codex .bars{font-size:12px}

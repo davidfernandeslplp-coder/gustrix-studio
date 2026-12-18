@@ -81,3 +81,5 @@ carrossel|carousel|carrusel|карусель|Karussell|carrousel|カルーセル
 
 Política de privacidade|Privacy policy|Política de privacidad|Политика конфиденциальности|Datenschutzerklärung|Politique de confidentialité|プライバシーポリシー
 Termos de serviço|Terms of service|Términos de servicio|Условия использования|Nutzungsbedingungen|Conditions d’utilisation|利用規約
+
+Bestiário de Maroven|Maroven Bestiary|Bestiario de Maroven|Бестиарий Маровена|Maroven-Bestiarium|Bestiaire de Maroven|マロヴェンの図鑑

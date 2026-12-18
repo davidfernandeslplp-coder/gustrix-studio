@@ -125,7 +125,7 @@ def game_page(g, buttons, legal):
         runes = ''.join(f'<button aria-pressed="{str(i==0).lower()}"><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="{path}"/></svg></b>{paths[i][0]}</button>' for i,path in enumerate(['M24 4 41 24 24 44 7 24Z M7 24Q24 5 41 24Q24 43 7 24Z M24 19 28 24 24 29 20 24Z','M6 40 24 6 42 40Z M14 40 24 21 34 40 M17 20 24 26 31 20','M9 6 39 36M39 6 9 36M6 28 20 42M28 42 42 28M24 4 28 10 24 16 20 10Z']))
         panels = ''.join(f'<div class="reading" {"" if i==0 else "hidden"}><div><h2>{heading}</h2><p>{copy}</p></div>{frames[i] if i<len(frames) else ""}</div>' for i,(_,heading,copy) in enumerate(paths))
         body = f"""{back}<h1 class="oracle"><img src="{art}" alt="{title}"></h1>
-        <section class="arcana"><small>{meta}</small><p>{intro}</p>
+        <section class="arcana"><a class="button" href="../maroven/bestiario/index.html">✧ Bestiário de Maroven</a><br><small>{meta}</small><p>{intro}</p>
         <nav aria-label="Modos de jogo">{runes}</nav><div aria-live="polite">{panels}</div>{buttons}</section>{''.join(frames[3:])}"""
     else:
         body = f'{back}<section class="journal"><div><h1>{title}</h1>{intro}{story}{buttons}</div><img src="{art}" alt=""></section>{gallery}'
@@ -166,5 +166,16 @@ for n in ['style.css','app.js']:shutil.copy(P/n,D/n)
 (D/'.nojekyll').touch()
 print(f'Build: {len(G)} jogos, {len(N)} posts. Saída: {D}')
 
+from zipfile import ZipFile
+book=D/'best'
+book.mkdir()
+for file in (P/'best').glob('*.*'):
+    shutil.copy(file,book)
+for pack in (P/'best/packs').glob('*.zip'):
+    with ZipFile(pack) as z:z.extractall(book)
+path=D/'maroven/bestiario'
+path.mkdir(parents=True,exist_ok=True)
+title='Bestiário de Maroven'
+(path/'index.html').write_text(shell(title,'<link rel="stylesheet" href="/best/book.css"><div id="codex"><div class="crest"><a href="../../jogos/maroven.html">← MAROVEN</a><h1>Bestiário de Maroven</h1>✧ ── ◆ ── ✧</div><div id="indexBook"></div></div><script defer src="/best/book.js"></script>','../../',title))
 from publish import publish
 publish(D, S, G, N)

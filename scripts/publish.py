@@ -14,6 +14,7 @@ def publish(dist, site, games, posts):
     pages = {f'jogos/{g["slug"]}.html':g for g in games}
     pages.update({f'novidades/{p["slug"]}.html':p for p in posts})
     pages['index.html'] = {'title':site['title'],'summary':'Jogos independentes de RPG, sobrevivência e estratégia.','cover':'/media/logo.png'}
+    pages['maroven/bestiario/index.html'] = dict(title='Bestiário de Maroven',summary='Bestiário de Maroven',cover='/media/maroven.png')
     sitemap = []
     ga = site.get('analytics_id','').strip() if site.get('analytics_id') else ''
     if not re.fullmatch('G-[A-Z0-9]+',ga): ga=''

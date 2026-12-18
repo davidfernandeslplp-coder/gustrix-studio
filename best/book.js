@@ -17,11 +17,19 @@ $('#indexBook').innerHTML=`<div class="tabs"><button aria-pressed="true">${w[0]}
 <dialog aria-label="${w[0]}"><button class="shut" aria-label="${w[26]}">×</button><div class="leaf"></div></dialog>`
 const tabs=$('.tabs').children,form=$('form'),[query,rare,type,region,sort]=form.elements,box=$('dialog'),leaf=$('.leaf'),grid=$('.folio'),norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 let bosses=false,timer
+const visible=new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting){
+  e.target.style.backgroundImage='var(--art)'
+  visible.unobserve(e.target)
+ }
+},{rootMargin:'400px'})
 function render(){
+ visible.disconnect()
  const list=rows.filter(x=>(x.q===6)===bosses&&norm(x.n).includes(norm(query.value.trim()))&&(region.value===''||x.r==region.value)&&(rare.value===''||x.q==rare.value)&&(type.value===''||x.t==type.value))
  if(sort.value)list.sort((a,b)=>(b.b?.[sort.value]??-1)-(a.b?.[sort.value]??-1))
  $('.count span').textContent=list.length+' / '+(bosses?12:120)+'  ·  '+(L(reg[region.value])||w[+bosses])
- grid.innerHTML=list.map(x=>`<button class="entry q${x.q}" data-i="${x.i}"><small>№ ${num(x.i+1)} <b>${x.b&&sort.value?x.b[sort.value]:x.q>=4?'◆':'✧'}</b></small><i style="background-image:url(/best/t${x.r}.webp);background-position:${x.i%11%4*100/3}% ${Math.floor(x.i%11/4)*100/3}%"></i><strong>${x.n}</strong>${w[14+x.q]}</button>`).join('')||w[28]
+ grid.innerHTML=list.map(x=>`<button class="entry q${x.q}" data-i="${x.i}"><small>№ ${num(x.i+1)} <b>${x.b&&sort.value?x.b[sort.value]:x.q>=4?'◆':'✧'}</b></small><i style="--art:url(/best/hd${x.r}.webp);background-position:${x.i%11%4*100/3}% ${Math.floor(x.i%11/4)*50}%"></i><strong>${x.n}</strong>${w[14+x.q]}</button>`).join('')||w[28]
+ grid.querySelectorAll('i').forEach(el=>visible.observe(el))
 }
 function mode(b){bosses=b;form.reset();rare.hidden=type.hidden=sort.hidden=b;tabs[0].setAttribute('aria-pressed',!b);tabs[1].setAttribute('aria-pressed',b);render()}
 tabs[0].onclick=()=>mode(false);tabs[1].onclick=()=>mode(true);form.oninput=render;form.onsubmit=e=>e.preventDefault();$('.count button').onclick=()=>mode(bosses)
@@ -36,8 +44,33 @@ grid.onclick=e=>{
  leaf.innerHTML=`<div class="record q${x.q}"><div class="stage" style="background-image:linear-gradient(#150e2055,#100b1c55 55%,#110e1d),url(/best/r${x.r}.webp)"><i></i><div><button aria-label="${w[27]} −">↶</button>${x.b?[30,22,23].map(a=>'<button>'+w[a]+'</button>').join(''):''}<button aria-label="${w[27]} +">↷</button></div></div>
 <section><small>№ ${num(x.i+1)} · ${w[14+x.q]} ${x.t!=null?' · '+L(nature[x.t]):''}</small><h2>${x.n}</h2><em>⌖ ${L(reg[x.r])}</em><p>${L(x.l)}</p>${x.b?select('compareBook',others.map(y=>y.n),21)+'<div class="bars"></div><h3>'+w[24]+'</h3><div class="spells">'+x.s.map((s,j)=>`<span><i style="background-image:url(/best/i${x.r}.webp);background-position:${j*100/7}% ${x.i%11*100/7}%"></i>${L(s)}</span>`).join('')+'</div>':''}</section></div>`
  const sprite=$('.stage i'),controls=$('.stage div').children
- let dir=1,frame=f=>sprite.style.backgroundPosition=f%6*20+'% '+Math.floor(f/6)*100/3+'%'
- sprite.style.backgroundImage='url(/best/'+num(x.i)+'.webp)'
+ // Draw only the selected cell. Upsampling the whole atlas can bleed adjacent poses.
+ const atlas=new Image(), surface=document.createElement('canvas')
+ surface.width=320;surface.height=300
+ const ctx=surface.getContext('2d',{willReadFrequently:true}), poses=new Map()
+ let dir=1,current=1
+ function frame(f){
+  current=f
+  if(!atlas.naturalWidth)return
+  if(poses.has(f)){ctx.putImageData(poses.get(f),0,0);return}
+  ctx.clearRect(0,0,320,300)
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+  ctx.drawImage(atlas,(f%6)*160,Math.floor(f/6)*150,160,150,0,0,320,300)
+  const pixels=ctx.getImageData(0,0,320,300),out=pixels.data,src=out.slice(),stride=1280
+  // Restore local contrast only on opaque interiors, keeping soft alpha edges.
+  if(x.b)for(let y=2;y<298;y++)for(let col=2;col<318;col++){
+   const k=y*stride+col*4
+   if(src[k+3]<245||src[k-1]<245||src[k+7]<245||src[k-stride+3]<245||src[k+stride+3]<245)continue
+   for(let c=k;c<k+3;c++){
+    const diff=src[c]-(src[c-8]+src[c+8]+src[c-2*stride]+src[c+2*stride])/4
+    out[c]=src[c]+Math.max(-26,Math.min(26,diff*1.65))
+   }
+  }
+  ctx.putImageData(pixels,0,0)
+  poses.set(f,pixels)
+ }
+ atlas.onload=()=>{if(sprite.isConnected){sprite.append(surface);frame(current)}}
+ atlas.src='/best/'+num(x.i)+'.webp'
  function rotate(d){clearInterval(timer);dir=(dir+d+8)%8;frame(dir)}
  function play(a){clearInterval(timer);let j=0;const seq=a===0?[1,8,9,10,11,1]:Array.from({length:6},(_,i)=>6+6*a+i);timer=setInterval(()=>{frame(seq[j++]);if(j===6){j=0;if(a)rotate(0)}},a?145:210)}
  controls[0].onclick=()=>rotate(-1);controls[controls.length-1].onclick=()=>rotate(1);rotate(0)

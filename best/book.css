@@ -18,7 +18,7 @@
 #codex .entry{position:relative;isolation:isolate;overflow:hidden;padding:13px 9px 19px;background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--c) 24%,#16101e),#171321 71%);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,#16121d);outline:1px solid #ffffff10;outline-offset:-5px;font-size:12px;transition:.2s}
 #codex small{display:block;color:var(--c);text-align:left;font:12px system-ui;letter-spacing:.08em}
 #codex small b,.bars b{float:right}
-#codex .entry i,.stage i{display:block;aspect-ratio:1.067;background-size:400% 400%;width:88%;margin:auto;filter:drop-shadow(0 7px 5px #0008);transition:transform .3s}
+#codex .entry i,.stage i{display:block;aspect-ratio:16/15;background-size:400% 300%;width:88%;margin:auto;filter:drop-shadow(0 7px 5px #0008);transition:transform .3s}
 #codex .entry:before{content:"";position:absolute;z-index:-1;width:58%;aspect-ratio:1;border-radius:50%;border:3px double currentColor;outline:1px solid;outline-offset:5px;opacity:.2;left:21%;top:15%}
 #codex .entry strong{display:block;color:#ffeed4;font:clamp(17px,1.6vw,24px) Georgia;margin:4px 0 6px;overflow-wrap:anywhere}
 #codex button:hover{color:#fff;border-color:var(--gold)}
@@ -34,7 +34,8 @@
 .record,.atlas{display:grid;grid-template-columns:44% 56%;align-items:center}
 #codex dialog section{padding:34px 24px}
 .stage{background-size:cover;background-position:center;align-self:stretch;display:grid;align-content:center;min-height:400px}
-#codex .stage i{background-size:600% 400%;width:77%;image-rendering:pixelated}
+#codex .stage i{background-size:600% 400%;width:77%;position:relative}
+#codex .stage canvas{display:block;width:100%;height:auto;position:absolute;inset:0}
 .stage div{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
 #codex .stage button{padding:9px 7px;font-size:13px}
 #codex em{color:#dbbb8c;font:14px system-ui}

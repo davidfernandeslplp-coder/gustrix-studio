@@ -1052,3 +1052,14 @@ body > header {
   .document-row { flex-wrap:wrap; gap: 6px 20px; }
   .document-row h2 { flex-basis:100%; }
 }
+
+.world .game-help{width:min(90%,800px);margin:clamp(44px,6vw,84px) auto 12px;color:#f5efe4;text-align:left}
+.world .game-help h2{font-size:clamp(26px,3vw,38px);color:var(--accent);margin-bottom:22px}
+.game-help details{border-top:1px solid color-mix(in srgb,var(--accent) 32%,transparent)}
+.game-help details:last-child{border-bottom:1px solid color-mix(in srgb,var(--accent) 32%,transparent)}
+.game-help summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 0;font:600 17px/1.45 system-ui;cursor:pointer;list-style:none}
+.game-help summary::-webkit-details-marker{display:none}
+.game-help summary:after{content:"+";font:24px Georgia;color:var(--accent)}
+.game-help details[open] summary:after{content:"−"}
+.world .game-help p,.region-list p{font:16px/1.65 system-ui;color:#ded9d4;margin:0 0 22px}
+.region-list{padding:30px 0}

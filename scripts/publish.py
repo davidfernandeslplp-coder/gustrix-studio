@@ -1,3 +1,4 @@
+from guides import load_guides, questions, directory
 from responsive import renderer
 from legal import local_document
 import re, html, json, posixpath
@@ -16,6 +17,8 @@ def publish(dist, site, games, posts):
     pages.update({f'novidades/{p["slug"]}.html':p for p in posts})
     pages['index.html'] = {'title':site['title'],'summary':'Jogos independentes de RPG, sobrevivência e estratégia.','cover':'/media/logo.png'}
     pages['maroven/bestiario/index.html'] = dict(title='Bestiário de Maroven',summary='Explore as 120 criaturas e os 12 guardiões de Maroven. Filtre por raridade, natureza ou região e navegue pelo mapa.',cover='/media/maroven.png')
+    guides=load_guides()
+    catalog=json.loads((dist/'best/data.json').read_text())
     optimize=renderer(dist)
     sitemap = []
     ga = site.get('analytics_id','').strip() if site.get('analytics_id') else ''
@@ -74,9 +77,16 @@ def publish(dist, site, games, posts):
                 desc+=' '+tr(entry['description'].split('\n')[0])
             if key=='index.html':
                 desc=tr('Conheça os jogos da Gustrix Studio para Android. Explore Ecos da Última Torre, Last Stand e Maroven e acompanhe as novidades do estúdio.')
-            if key=='jogos/maroven.html':
-                desc=tr('Escolha uma criatura e lute em Maroven, um RPG de ação para Android. Explore regiões, enfrente guardiões e descubra o bestiário.')
             label=tr(title)+(' · Gustrix Studio' if key!='index.html' else ' — '+tr(entry['summary']))
+            slug=entry.get('slug')
+            book=key=='maroven/bestiario/index.html'
+            if game and slug in guides:
+                subtitle,desc,faq=questions(guides[slug],index)
+                label=f'{title} — {subtitle} | Gustrix'
+                content=content.replace('<div class="legal">',faq+'<div class="legal">',1)
+            if book:
+                content=content.replace('<div id="indexBook"></div>','<div id="indexBook">'+directory(catalog,lang)+'</div>')
+            content=content.replace('style.css?v=legal7','style.css?v=guides1')
             content=re.sub('<title>.*?</title>',lambda _:f'<title>{html.escape(label)}</title>',content)
             content=re.sub('<meta name="description"[^>]*>',lambda _:'<meta name="description" content="'+html.escape(desc)+'">',content)
             tags={'og:title':label,'og:description':desc,'og:url':canonical,'og:image':picture,'og:image:alt':title,'og:type':'article' if key.startswith('novidades/') else 'website','og:site_name':'Gustrix Studio','twitter:card':'summary_large_image','twitter:title':label,'twitter:description':desc,'twitter:image':picture}
@@ -86,6 +96,13 @@ def publish(dist, site, games, posts):
                 head+=f'<meta {attr}="{tag}" content="{html.escape(val)}">'
             schema={'@context':'https://schema.org','@type':'VideoGame' if game else 'WebSite' if key=='index.html' else 'WebPage','name':tr(title),'url':canonical,'description':desc,'image':picture,'inLanguage':lang}
             if game: schema.update(gamePlatform=entry['platforms'],genre=tr(entry['genre']),publisher={'@type':'Organization','name':site['title']})
+            if game:
+                schema.update(operatingSystem=entry['platforms'],applicationCategory='GameApplication')
+                if entry.get('play_url'): schema['installUrl']=entry['play_url']
+                if slug=='maroven':schema['subjectOf']=ROOT+route(lang,'maroven/bestiario/index.html')
+            if book:
+                schema.update({'@type':'CollectionPage','about':{'@type':'VideoGame','name':'Maroven','url':ROOT+route(lang,'jogos/maroven.html')},
+                               'mainEntity':{'@type':'ItemList','numberOfItems':len(catalog['rows']),'itemListElement':[x['n'] for x in catalog['rows']]}})
             head+='<script type="application/ld+json">'+json.dumps(schema).replace('<',r'\u003c')+'</script>'
             if entry or document or key=="legal/index.html":
                 options=''.join(f'<option value="{l}" {"selected" if l==lang else ""}>{name}</option>' for l,name in LANGS.items())

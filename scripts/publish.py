@@ -1,3 +1,4 @@
+from responsive import renderer
 from legal import local_document
 import re, html, json, posixpath
 from pathlib import Path
@@ -14,7 +15,8 @@ def publish(dist, site, games, posts):
     pages = {f'jogos/{g["slug"]}.html':g for g in games}
     pages.update({f'novidades/{p["slug"]}.html':p for p in posts})
     pages['index.html'] = {'title':site['title'],'summary':'Jogos independentes de RPG, sobrevivência e estratégia.','cover':'/media/logo.png'}
-    pages['maroven/bestiario/index.html'] = dict(title='Bestiário de Maroven',summary='Bestiário de Maroven',cover='/media/maroven.png')
+    pages['maroven/bestiario/index.html'] = dict(title='Bestiário de Maroven',summary='Explore as 120 criaturas e os 12 guardiões de Maroven. Filtre por raridade, natureza ou região e navegue pelo mapa.',cover='/media/maroven.png')
+    optimize=renderer(dist)
     sitemap = []
     ga = site.get('analytics_id','').strip() if site.get('analytics_id') else ''
     if not re.fullmatch('G-[A-Z0-9]+',ga): ga=''
@@ -64,12 +66,17 @@ def publish(dist, site, games, posts):
                 content=re.sub(r'((?:src|data-image)="|url\(\x27)(?:\.\./)*media/',r'\1/media/',content)
                 content=re.sub(r'(src=")(?:\.\./)*app.js',r'\1/app.js',content)
             content=re.sub(r'href="([^"]*)"',href,content)
+            content=optimize(content,key)
             canonical=ROOT+route(lang)
             sitemap.append(canonical)
             desc=tr(entry.get('summary') or title)
             if game and entry.get('description') and entry.get('slug')!='maroven':
                 desc+=' '+tr(entry['description'].split('\n')[0])
-            label=tr(title)+(' · Gustrix Studio' if key!='index.html' else ' — '+desc)
+            if key=='index.html':
+                desc=tr('Conheça os jogos da Gustrix Studio para Android. Explore Ecos da Última Torre, Last Stand e Maroven e acompanhe as novidades do estúdio.')
+            if key=='jogos/maroven.html':
+                desc=tr('Escolha uma criatura e lute em Maroven, um RPG de ação para Android. Explore regiões, enfrente guardiões e descubra o bestiário.')
+            label=tr(title)+(' · Gustrix Studio' if key!='index.html' else ' — '+tr(entry['summary']))
             content=re.sub('<title>.*?</title>',lambda _:f'<title>{html.escape(label)}</title>',content)
             content=re.sub('<meta name="description"[^>]*>',lambda _:'<meta name="description" content="'+html.escape(desc)+'">',content)
             tags={'og:title':label,'og:description':desc,'og:url':canonical,'og:image':picture,'og:image:alt':title,'og:type':'article' if key.startswith('novidades/') else 'website','og:site_name':'Gustrix Studio','twitter:card':'summary_large_image','twitter:title':label,'twitter:description':desc,'twitter:image':picture}
